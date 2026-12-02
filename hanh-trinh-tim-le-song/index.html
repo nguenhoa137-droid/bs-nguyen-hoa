@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E" />
+    <title>Đi Tìm Lẽ Sống – Giữa Nghịch Cảnh, Tình Yêu & Kỷ Nguyên AI | Bài giảng Thầy Tuấn</title>
+    <!-- Google Fonts hỗ trợ tiếng Việt hoàn hảo cho trình chiếu Zoom -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Theme Nâu Be Huyền Bí / Ánh Vàng Chiều Muộn */
+            --bg-primary: #15110e;
+            --bg-secondary: #201a14;
+            --bg-card: rgba(36, 29, 23, 0.95);
+            --bg-glass: rgba(45, 36, 29, 0.85);
+            --border-glow: #d4a373;
+            --border-subtle: #45362a;
+            --text-title: #fefae0;
+            --text-body: #faedcd;
+            --text-highlight: #e9edc9;
+            --text-accent: #ffb703;
+            --quote-bg: rgba(58, 46, 36, 0.75);
+            --quote-border: #d4a373;
+            --quote-text: #fff3b0;
+            --dock-bg: rgba(21, 17, 14, 0.96);
+            --shadow-primary: 0 16px 40px rgba(0, 0, 0, 0.75);
+            
+            /* Tỷ lệ phông chữ co giãn mượt mà theo màn hình */
+            --font-scale: 1.0;
+        }
+
+        [data-theme="light"] {
+            /* Theme Sáng: Kem Giấy Cổ Ấm Áp */
+            --bg-primary: #f7f3ea;
+            --bg-secondary: #ece4d4;
+            --bg-card: rgba(255, 252, 246, 0.96);
+            --bg-glass: rgba(245, 239, 228, 0.90);
+            --border-glow: #b07d3b;
+            --border-subtle: #d3c5af;
+            --text-title: #2b1d0c;
+            --text-body: #3d2d1b;
+            --text-highlight: #704214;
+            --text-accent: #b05a00;
+            --quote-bg: rgba(238, 227, 208, 0.85);
+            --quote-border: #b07d3b;
+            --quote-text: #2b1d0c;
+            --dock-bg: rgba(247, 243, 234, 0.96);
+            --shadow-primary: 0 16px 36px rgba(112, 66, 20, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* BẮT BUỘC: Không bao giờ cuộn trang khi trình chiếu Zoom (Vừa khít 1 khung hình 100vh) */
+        html, body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-body);
+            display: flex;
+            flex-direction: column;
+            user-select: none;
+        }
+
+        /* Sân khấu trình chiếu Zoom 16:9 cân đối tuyệt đối */
+        .presentation-stage {
+            width: 96vw;
+            max-width: 1760px;
+            height: calc(100vh - 84px);
+            margin: 6px auto 0 auto;
+            background: var(--bg-secondary);
+            border-radius: 18px;
+            border: 2px solid var(--border-subtle);
+            box-shadow: var(--shadow-primary);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Header thanh lịch */
+        .stage-header {
+            height: 48px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            background: var(--bg-glass);
+            border-bottom: 1px solid var(--border-subtle);
+            backdrop-filter: blur(8px);
+            z-index: 10;
+        }
+
+        .brand-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-badge {
+            background: linear-gradient(135deg, #b07d3b, #ffb703);
+            color: #1a1005;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .stage-info {
+            font-family: 'Lora', serif;
+            font-size: 16px;
+            color: var(--text-highlight);
+            font-style: italic;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-icon {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-title);
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-icon:hover {
+            border-color: var(--border-glow);
+            color: var(--text-accent);
+            transform: translateY(-1px);
+        }
+
+        /* THÂN SLIDE: CHIA ĐÔI CÂN BẰNG 50 - 50 VỪA KHÍT 1 KHUNG HÌNH */
+        .slide-body {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: 50% 50%;
+            gap: 24px;
+            padding: 16px 26px;
+            align-items: stretch;
+            height: 100%;
+        }
+
+        /* Cột Trái: Ảnh minh họa gốc 16:9 từ PDF sắc nét */
+        .media-column {
+            height: 100%;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .slide-image-wrapper {
+            width: 100%;
+            height: 100%;
+            max-height: calc(100vh - 170px);
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+            border: 2px solid var(--border-glow);
+            background: #000;
+            cursor: zoom-in;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .slide-image-wrapper:hover {
+            transform: scale(1.01);
+            box-shadow: 0 14px 36px rgba(212, 163, 115, 0.35);
+        }
+
+        .slide-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .zoom-hint {
+            position: absolute;
+            bottom: 10px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.78);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            backdrop-filter: blur(4px);
+            pointer-events: none;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Cột Phải: Nội dung chữ to rõ, phân bổ đều trong khung hình */
+        .content-column {
+            height: 100%;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 4px 10px 4px 14px;
+            overflow: hidden;
+        }
+
+        .top-content-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .slide-tag {
+            display: inline-block;
+            align-self: flex-start;
+            background: rgba(212, 163, 115, 0.18);
+            border: 1px solid var(--border-glow);
+            color: var(--text-accent);
+            padding: 3px 12px;
+            border-radius: 16px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .slide-title {
+            font-family: 'Playfair Display', 'Lora', serif;
+            font-size: clamp(26px, 2.3vw, 38px);
+            line-height: 1.22;
+            color: var(--text-title);
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+        }
+
+        .slide-subtitle {
+            font-family: 'Lora', serif;
+            font-size: clamp(16px, 1.3vw, 21px);
+            line-height: 1.35;
+            color: var(--text-highlight);
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        /* Khung Triết lý nổi bật */
+        .quote-box {
+            background: var(--quote-bg);
+            border-left: 5px solid var(--quote-border);
+            padding: 12px 18px;
+            border-radius: 0 12px 12px 0;
+            margin: 6px 0;
+            position: relative;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+        }
+
+        .quote-text {
+            font-family: 'Lora', serif;
+            font-size: clamp(17px, 1.4vw, 23px);
+            line-height: 1.4;
+            color: var(--quote-text);
+            font-weight: 600;
+        }
+
+        /* Danh sách luận điểm to rõ */
+        .content-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 6px 0;
+        }
+
+        .content-list li {
+            font-size: clamp(16px, 1.3vw, 21px);
+            line-height: 1.45;
+            color: var(--text-body);
+            position: relative;
+            padding-left: 24px;
+        }
+
+        .content-list li::before {
+            content: "❖";
+            position: absolute;
+            left: 0;
+            top: 1px;
+            color: var(--text-accent);
+            font-size: 0.9em;
+        }
+
+        .content-list strong {
+            color: var(--text-title);
+            font-weight: 700;
+        }
+
+        /* THANH TIỆN ÍCH TƯƠNG TÁC GỌN GÀNG (ACTION BAR) */
+        .slide-action-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 6px;
+            border-top: 1px dashed var(--border-subtle);
+        }
+
+        .action-chip {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-title);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .action-chip:hover {
+            border-color: var(--border-glow);
+            color: var(--text-accent);
+            background: rgba(212, 163, 115, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .action-chip.highlight {
+            border-color: var(--border-glow);
+            background: rgba(255, 183, 3, 0.15);
+            color: var(--text-accent);
+            font-weight: 700;
+        }
+
+        /* THANH ĐIỀU KHIỂN TỐI GIẢN CHÂN TRANG (BOTTOM DOCK) */
+        .bottom-dock {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 74px;
+            background: var(--dock-bg);
+            border-top: 2px solid var(--border-subtle);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+            z-index: 100;
+            box-shadow: 0 -8px 24px rgba(0,0,0,0.65);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .bottom-dock.hidden {
+            transform: translateY(100%);
+        }
+
+        .dock-toggle-tab {
+            position: fixed;
+            bottom: 0;
+            right: 36px;
+            background: var(--border-glow);
+            color: #1a1005;
+            padding: 4px 16px;
+            border-radius: 8px 8px 0 0;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            z-index: 99;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.4);
+            display: none;
+        }
+
+        .bottom-dock.hidden ~ .dock-toggle-tab {
+            display: block;
+        }
+
+        .dock-left, .dock-center, .dock-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dock-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-title);
+            padding: 7px 15px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .dock-btn:hover {
+            border-color: var(--border-glow);
+            color: var(--text-accent);
+            background: rgba(212, 163, 115, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .dock-btn.active {
+            background: var(--border-glow);
+            color: #1a1005;
+            border-color: var(--border-glow);
+        }
+
+        .dock-btn.auto-reading {
+            background: linear-gradient(135deg, #ffb703, #fb8500);
+            color: #181411;
+            border-color: #ffb703;
+            animation: pulse-border 1.5s infinite;
+        }
+
+        @keyframes pulse-border {
+            0% { box-shadow: 0 0 0 0 rgba(255, 183, 3, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 183, 3, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 183, 3, 0); }
+        }
+
+        .dock-page-display {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 120px;
+        }
+
+        .page-num-text {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-title);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .page-progress-bar {
+            width: 110px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 3px;
+            margin-top: 3px;
+            overflow: hidden;
+        }
+
+        .page-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #b07d3b, #ffb703);
+            width: 3.33%;
+            transition: width 0.3s ease;
+        }
+
+        .voice-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.35);
+            padding: 5px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .voice-select {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-title);
+            padding: 5px 8px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            color: var(--text-highlight);
+            font-weight: 600;
+        }
+
+        .speed-slider {
+            width: 65px;
+            cursor: pointer;
+            accent-color: var(--text-accent);
+        }
+
+        /* MODAL CHUNG (POPUP WINDOWS) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.90);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-dialog {
+            background: var(--bg-card);
+            border: 2px solid var(--border-glow);
+            border-radius: 16px;
+            padding: 24px 30px;
+            max-width: 900px;
+            width: 90vw;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.85);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .modal-dialog-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 10px;
+        }
+
+        .modal-dialog-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--text-title);
+        }
+
+        .modal-close-btn {
+            background: var(--border-glow);
+            color: #181411;
+            border: none;
+            padding: 4px 14px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* YOUTUBE EMBED CONTAINER */
+        .video-embed-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+            background: #000;
+        }
+
+        .video-embed-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .youtube-input-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .youtube-input {
+            flex: 1;
+            padding: 8px 14px;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-title);
+            font-size: 14px;
+        }
+
+        .youtube-btn {
+            background: #c4302b;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .youtube-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* THƯ VIỆN ẢNH MINH HỌA */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .gallery-item {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .gallery-item:hover {
+            border-color: var(--border-glow);
+            transform: translateY(-2px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+        }
+
+        .gallery-item-desc {
+            padding: 8px 12px;
+            font-size: 13px;
+            color: var(--text-body);
+        }
+
+        /* MODAL PHÓNG TO ẢNH GỐC (LIGHTBOX) */
+        .modal-img-container {
+            max-width: 95vw;
+            max-height: 92vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .modal-img {
+            max-width: 100%;
+            max-height: 88vh;
+            border-radius: 12px;
+            border: 2px solid var(--border-glow);
+            box-shadow: 0 0 50px rgba(0,0,0,0.9);
+            object-fit: contain;
+        }
+
+        /* Thẻ lật 3D chiêm nghiệm trong Modal */
+        .flip-card-3d {
+            perspective: 1000px;
+            width: 100%;
+            height: 200px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .flip-card-3d.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 14px;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 2px dashed var(--border-glow);
+            background: var(--bg-glass);
+        }
+
+        .flip-card-face.back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, rgba(64, 49, 38, 0.96), rgba(30, 24, 18, 0.96));
+            border-style: solid;
+        }
+
+        /* Bảng đánh dấu Nghi thức 15 phút */
+        .checklist-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: var(--bg-glass);
+            padding: 18px 22px;
+            border-radius: 12px;
+            border: 1px solid var(--border-glow);
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+            color: var(--text-body);
+            cursor: pointer;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            accent-color: var(--text-accent);
+            cursor: pointer;
+        }
+
+        /* Quick note */
+        .quick-note-textarea {
+            width: 100%;
+            height: 130px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-title);
+            font-size: 16px;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        .quick-note-textarea:focus {
+            outline: none;
+            border-color: var(--border-glow);
+        }
+
+        /* Toast thông báo */
+        .toast-notify {
+            position: fixed;
+            top: 20px;
+            right: 24px;
+            background: rgba(30, 24, 18, 0.95);
+            border: 1px solid var(--border-glow);
+            color: var(--text-highlight);
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            z-index: 3000;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+
+        .toast-notify.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== BẢN v2 — THANH TRẠNG THÁI GIỌNG ĐỌC NHÚNG SẴN ===== */
+        .voice-status-bar {
+            flex-shrink: 0; text-align: center; font-size: 13px; font-weight: 600;
+            color: var(--text-highlight); background: var(--bg-glass);
+            border-bottom: 1px solid var(--border-subtle); padding: 5px 12px;
+        }
+        .voice-display {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: var(--bg-card); border: 1px solid var(--border-glow);
+            color: var(--text-accent); padding: 7px 12px; border-radius: 10px;
+            font-size: 14px; font-weight: 700; white-space: nowrap;
+        }
+
+        /* ===== BẢN v2 — RESPONSIVE ĐIỆN THOẠI (≤768px): 1 cột, ảnh trên, nội dung dưới ===== */
+        /* Điện thoại cuộn dọc được (bản gốc khóa 100vh không cuộn, chữ bị bóp nhỏ/tràn). */
+        /* KHÔNG tắt chuyển động theo cài đặt giảm chuyển động của hệ thống (Samsung bật tiết kiệm pin vẫn chạy). */
+        @media (max-width: 768px) {
+            html, body { height: auto; min-height: 100dvh; overflow-x: hidden; overflow-y: auto; }
+            body { padding-bottom: 132px; }
+            .presentation-stage { width: 100vw; max-width: 100vw; height: auto; min-height: calc(100dvh - 140px); margin: 0; border-radius: 0; border-left: none; border-right: none; overflow: visible; }
+            .stage-header { height: auto; min-height: 44px; flex-wrap: wrap; padding: 6px 12px; gap: 4px 10px; }
+            .stage-info { font-size: 13px; }
+            .brand-author { gap: 8px; }
+            .author-badge { font-size: 12px; padding: 3px 8px; }
+            .header-controls { gap: 4px; }
+            .btn-icon { min-height: 40px; min-width: 40px; padding: 6px 8px; font-size: 13px; }
+            .voice-status-bar { font-size: 12px; padding: 6px 10px; text-align: left; }
+            .slide-body { display: flex; flex-direction: column; height: auto; min-height: 0; gap: 12px; padding: 10px 12px 18px; }
+            .media-column { height: auto; min-height: 0; width: 100%; }
+            .slide-image-wrapper { height: auto; max-height: 40vh; }
+            .slide-image { height: auto; max-height: 40vh; }
+            .content-column { height: auto; min-height: 0; overflow: visible; padding: 0 4px; }
+            .slide-title { font-size: clamp(22px, 6vw, 28px); }
+            .slide-subtitle { font-size: clamp(15px, 4.2vw, 18px); }
+            .quote-text { font-size: clamp(14px, 4vw, 17px); }
+            .content-list li { font-size: clamp(15px, 4.2vw, 18px); }
+            .slide-action-bar { gap: 6px; }
+            .action-chip { min-height: 40px; font-size: 13px; }
+            .bottom-dock { height: auto; min-height: 74px; flex-wrap: wrap; padding: 6px 8px; gap: 6px; justify-content: center; }
+            .dock-left, .dock-center, .dock-right { flex-wrap: wrap; justify-content: center; gap: 6px; }
+            .dock-btn { min-height: 44px; min-width: 44px; padding: 10px 13px; font-size: 14px; }
+            .voice-controls { flex-wrap: wrap; justify-content: center; }
+            .voice-display { min-height: 44px; }
+            .speed-slider { min-height: 44px; }
+            .modal-dialog { width: 96vw; max-width: 96vw; max-height: 86dvh; }
+            .gallery-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+            .toast-notify { max-width: 92vw; }
+        }
+
+    </style>
+</head>
+<body data-theme="dark">
+
+    <!-- KHUNG TRÌNH CHIẾU SÂN KHẤU ZOOM 16:9 VỪA KHÍT 1 MÀN HÌNH -->
+    <main class="presentation-stage" id="presentationStage">
+        <!-- Header bài giảng -->
+        <header class="stage-header">
+            <div class="brand-author">
+                <span class="author-badge">Thầy Tuấn</span><span class="author-badge">Tổng hợp: Jenifer_DoNa</span>
+                <span class="stage-info" id="stageInfo">Chặng 1: Khởi Nguồn & Liệu Pháp Ý Nghĩa</span>
+            </div>
+            <div class="header-controls">
+                <a href="Huong_Dan_Su_Dung_Bai_Giang_Zoom.html" target="_blank" class="btn-icon" style="text-decoration:none;" title="Xem Hướng Dẫn Sử Dụng">📖 Hướng Dẫn</a>
+                <button class="btn-icon" id="btnFontDec" title="Giảm cỡ chữ (A-)">A-</button>
+                <button class="btn-icon" id="btnFontInc" title="Tăng cỡ chữ (A+)">A+</button>
+                <button class="btn-icon" id="btnThemeToggle" title="Đổi chế độ Sáng/Tối">☀️/🌙</button>
+                <button class="btn-icon" id="btnFullscreen" title="Toàn màn hình (Phím F)">⛶ Toàn Màn Hình</button>
+            </div>
+        </header>
+        <div class="voice-status-bar" id="voiceStatusBar">🎙️ Giọng đọc tổng hợp tiếng Việt: Nữ Aria (trang lẻ) • Nam Helio (trang chẵn) — chưa phải giọng miền Nam chuẩn FPT.AI.</div>
+
+        <!-- Thân trình chiếu 2 cột chia đôi 50:50 cân đối hoàn hảo -->
+        <section class="slide-body" id="slideBody">
+            <!-- Cột Trái (50%): Ảnh minh họa gốc sắc nét từ PDF -->
+            <div class="media-column">
+                <div class="slide-image-wrapper" id="slideImageWrapper" title="Nhấp để phóng to toàn màn hình">
+                    <img src="" alt="Hình minh họa slide gốc" class="slide-image" id="slideImg">
+                    <div class="zoom-hint">🔍 Bấm để phóng to</div>
+                </div>
+            </div>
+
+            <!-- Cột Phải (50%): Nội dung chữ to rõ chuẩn trình chiếu Zoom -->
+            <div class="content-column">
+                <div class="top-content-group">
+                    <span class="slide-tag" id="slideTag">Khởi Đầu Tâm Nguyện</span>
+                    <h1 class="slide-title" id="slideTitle">HÀNH TRÌNH TÌM LẼ SỐNG</h1>
+                    <h2 class="slide-subtitle" id="slideSubtitle">Giữa Nghịch Cảnh, Tình Yêu & Kỷ Nguyên AI</h2>
+                </div>
+
+                <div class="quote-box" id="quoteBox">
+                    <p class="quote-text" id="quoteText">“Tâm nguyện của tôi là giúp cho mọi người tìm được LẼ SỐNG cho mình.”</p>
+                </div>
+
+                <ul class="content-list" id="contentList">
+                    <!-- Danh sách luận điểm được nạp tự động -->
+                </ul>
+
+                <!-- Thanh tiện ích hành động gọn gàng: Mở Modal khi cần -->
+                <div class="slide-action-bar">
+                    <button class="action-chip highlight" id="btnOpenFlip" style="display: none;">✨ Thẻ Lật Chiêm Nghiệm</button>
+                    <button class="action-chip" id="btnOpenChecklist" style="display: none;">📋 Nghi Thức 15 Phút</button>
+                    <button class="action-chip" id="btnOpenNote">📝 Ghi Chú Riêng <span id="noteBadge" style="display:none; color:var(--text-accent);">●</span></button>
+                    <button class="action-chip" id="btnOpenYouTube">🎥 Video YouTube Phù Hợp</button>
+                    <button class="action-chip" id="btnOpenGallery">🖼️ Hình Ảnh Minh Họa</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- THANH ĐIỀU KHIỂN TỐI GIẢN DƯỚI CHÂN TRANG (BOTTOM DOCK) -->
+    <nav class="bottom-dock" id="bottomDock">
+        <div class="dock-left">
+            <button class="dock-btn" id="btnPrev" title="Trang trước (Phím Mũi tên Trái / PageUp)">◀ Trang Trước</button>
+            <div class="dock-page-display">
+                <span class="page-num-text" id="pageNumDisplay">01 / 30</span>
+                <div class="page-progress-bar">
+                    <div class="page-progress-fill" id="pageProgressFill"></div>
+                </div>
+            </div>
+            <button class="dock-btn" id="btnNext" title="Trang sau (Phím Mũi tên Phải / Space)">Trang Sau ▶</button>
+            <button class="dock-btn" id="btnTOC" title="Mục lục 5 chặng (Phím M)">📑 Mục Lục</button>
+        </div>
+
+        <!-- Bộ đọc tiếng Việt Web Speech API tích hợp sẵn -->
+        <div class="dock-center">
+            <!-- Nút TỰ ĐỌC CẢ BÀI được làm nổi bật -->
+            <button class="dock-btn" id="btnAutoReadAll" title="Tự động đọc lần lượt cả bài từ slide này đến hết (Phím A)">▶ Tự Đọc Cả Bài</button>
+            
+            <div class="voice-controls">
+                <button class="dock-btn" id="btnPlaySpeech" title="Đọc slide hiện tại (Phím P)">🔊 Đọc Trang</button>
+                <button class="dock-btn" id="btnStopSpeech" title="Dừng đọc" style="padding: 7px 10px;">⏹ Dừng</button>
+                
+                <span class="voice-display" id="voiceDisplay" title="Giọng đọc của trang này">🎙️ Nữ Aria</span>
+
+                <div class="speed-control" title="Tốc độ đọc">
+                    <span>Tốc độ:</span>
+                    <input type="range" class="speed-slider" id="speechSpeed" min="0.75" max="1.25" step="0.05" value="0.95">
+                    <span id="speedValue">0.95x</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="dock-right">
+            <button class="dock-btn" id="btnQuickVideo" title="Mở nhanh Video YouTube">🎥 Video</button>
+            <button class="dock-btn" id="btnToggleDock" title="Ẩn thanh điều khiển khi chiếu Zoom (Phím H)">Ẩn Dock (H)</button>
+        </div>
+    </nav>
+
+    <!-- Nút hoàn tác khi Dock bị ẩn -->
+    <div class="dock-toggle-tab" id="dockToggleTab" title="Hiện lại thanh điều khiển (Phím H)">▲ Hiện Thanh Điều Khiển (H)</div>
+
+    <!-- 1. MODAL PHÓNG TO ẢNH GỐC (LIGHTBOX) -->
+    <div class="modal-overlay" id="imageModal">
+        <div class="modal-img-container">
+            <button class="modal-close-btn" id="btnCloseModal">✕ Đóng Phóng To (Esc)</button>
+            <img src="" alt="Hình minh họa phóng to" class="modal-img" id="modalImg">
+        </div>
+    </div>
+
+    <!-- 2. MODAL MỤC LỤC 5 CHẶNG -->
+    <div class="modal-overlay" id="tocModalOverlay">
+        <div class="modal-dialog">
+            <div class="modal-dialog-header">
+                <h2 class="modal-dialog-title">Mục Lục 5 Chặng Hành Trình</h2>
+                <button class="modal-close-btn" id="btnCloseTOC">✕ Đóng (Esc)</button>
+            </div>
+            <div class="toc-grid" id="tocGrid" style="display:flex; flex-direction:column; gap:12px;"></div>
+        </div>
+    </div>
+
+    <!-- 3. MODAL VIDEO YOUTUBE PHÙ HỢP NỘI DUNG & TÙY CHỌN -->
+    <div class="modal-overlay" id="youtubeModal">
+        <div class="modal-dialog">
+            <div class="modal-dialog-header">
+                <h2 class="modal-dialog-title" id="youtubeModalTitle">🎥 Video YouTube Bổ Trợ Nội Dung</h2>
+                <button class="modal-close-btn" id="btnCloseYouTube">✕ Đóng (Esc)</button>
+            </div>
+            <p style="font-size:14px; color:var(--text-highlight);">Video được tuyển chọn tương thích với chủ đề bài học hoặc dán link YouTube tùy ý bên dưới để phát trực tiếp trong Zoom:</p>
+            
+            <div class="video-embed-container">
+                <iframe id="youtubeIframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+
+            <div class="youtube-input-group">
+                <input type="text" class="youtube-input" id="customYoutubeUrl" placeholder="Dán đường dẫn YouTube bất kỳ (VD: https://www.youtube.com/watch?v=...)">
+                <button class="youtube-btn" id="btnLoadCustomYoutube">Phát Video Này</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. MODAL HÌNH ẢNH MINH HỌA BỔ TRỢ -->
+    <div class="modal-overlay" id="galleryModal">
+        <div class="modal-dialog" style="max-width: 1000px;">
+            <div class="modal-dialog-header">
+                <h2 class="modal-dialog-title">🖼️ Hình Ảnh Minh Họa Bổ Trợ</h2>
+                <button class="modal-close-btn" id="btnCloseGallery">✕ Đóng (Esc)</button>
+            </div>
+            <p style="font-size:14px; color:var(--text-highlight);">Thư viện tranh ảnh nhân vật lịch sử, danh y cổ truyền và sơ đồ triết lý bổ trợ cho slide này:</p>
+            
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Nạp ảnh minh họa theo slide -->
+            </div>
+
+            <div style="border-top:1px dashed var(--border-subtle); padding-top:12px; margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
+                <label style="font-size:14px; cursor:pointer; color:var(--text-accent);">
+                    ➕ <strong>Thêm ảnh minh họa từ máy tính:</strong>
+                    <input type="file" id="uploadCustomImg" accept="image/*" style="display:none;">
+                </label>
+                <span id="uploadStatus" style="font-size:13px; color:var(--text-highlight);"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. MODAL THẺ LẬT CHIÊM NGHIỆM -->
+    <div class="modal-overlay" id="flipModal">
+        <div class="modal-dialog" style="max-width: 650px;">
+            <div class="modal-dialog-header">
+                <h2 class="modal-dialog-title">✨ Thẻ Lật Chiêm Nghiệm</h2>
+                <button class="modal-close-btn" id="btnCloseFlip">✕ Đóng (Esc)</button>
+            </div>
+            <p style="font-size:14px; color:var(--text-highlight); text-align:center;">Bấm vào thẻ bên dưới để lật mở thông điệp:</p>
+            <div class="flip-card-3d" id="modalFlipCard">
+                <div class="flip-card-inner">
+                    <div class="flip-card-face front">
+                        <span style="font-size:22px; margin-bottom:8px;">❓</span>
+                        <p id="modalFlipFront" style="font-size:18px; font-weight:700; color:var(--text-title);"></p>
+                        <span style="margin-top:12px; font-size:13px; color:var(--text-accent);">(Bấm để lật thẻ)</span>
+                    </div>
+                    <div class="flip-card-face back">
+                        <span style="font-size:22px; margin-bottom:8px;">💡</span>
+                        <p id="modalFlipBack" style="font-size:18px; font-family:'Lora',serif; font-style:italic; line-height:1.45; color:var(--quote-text);"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. MODAL BẢNG NGHI THỨC 15 PHÚT -->
+    <div class="modal-overlay" id="checklistModal">
+        <div class="modal-dialog" style="max-width: 700px;">
+            <div class="modal-dialog-header">
+                <h2 class="modal-dialog-title">📋 Nghi Thức 15 Phút Mỗi Ngày</h2>
+                <button class="modal-close-btn" id="btnCloseChecklist">✕ Đóng (Esc)</button>
+            </div>
+            <div class="checklist-grid">
+                <label class="checklist-item">
+                    <input type="checkbox" id="chkMorning">
+                    <span><strong>5 Phút Sáng:</strong> Khởi động cột sống & Tự nhủ ngôn từ tích cực</span>
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox" id="chkWork">
+                    <span><strong>5 Phút Làm Việc:</strong> Đặt 3 việc trọng tâm & Giao việc cho trợ lý AI</span>
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox" id="chkEvening">
+                    <span><strong>5 Phút Tối:</strong> Lắng đọng tâm tư, ghi nhận việc thiện & Biết ơn người thân</span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. MODAL GHI CHÚ RIÊNG TỪNG SLIDE -->
+    <div class="modal-overlay" id="noteModal">
+        <div class="modal-dialog" style="max-width: 700px;">
+            <div class="modal-dialog-header">
+                <h2 class="modal-dialog-title" id="noteModalTitle">📝 Ghi Chú Chiêm Nghiệm Slide</h2>
+                <button class="modal-close-btn" id="btnCloseNote">✕ Đóng (Esc)</button>
+            </div>
+            <textarea class="quick-note-textarea" id="modalNoteInput" placeholder="Viết vài dòng cảm xúc hoặc bài học tâm đắc của bạn ở trang này (tự động lưu vào trình duyệt)..."></textarea>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span id="noteSaveStatus" style="font-size:13px; color:var(--text-accent);"></span>
+                <button class="btn-icon" id="btnClearNote">Xóa ghi chú này</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast thông báo -->
+    <div class="toast-notify" id="toastNotify">Phím tắt: F - Toàn màn hình | H - Ẩn Dock | A - Tự đọc cả bài | P - Đọc trang</div>
+
+    <!-- JAVASCRIPT ĐIỀU HÀNH BÀI GIẢNG -->
+    <script>
+        const SLIDES = [{"id":1,"chang_id":1,"chang_title":"Chặng 1: Khởi Nguồn & Liệu Pháp Ý Nghĩa","title":"HÀNH TRÌNH TÌM LẼ SỐNG","subtitle":"Giữa Nghịch Cảnh, Tình Yêu & Kỷ Nguyên AI","tag":"Khởi Đầu Tâm Nguyện","quote":"Một cuốn sách, một bài giảng không chỉ để đọc, mà là để đánh thức ngọn lửa ý nghĩa đang ngủ yên trong sâu thẳm tâm hồn ta.","content_items":["Bài giảng: Thầy Tuấn — Tổng hợp: Jenifer_DoNa.","Tác phẩm kiến tạo ý nghĩa nhân sinh, đúc kết tinh hoa minh triết ngàn năm hòa quyện cùng công nghệ kỷ nguyên mới.","Dành tặng các anh chị trung niên đang đi tìm một điểm tựa bình an, vững chãi giữa những biến thiên của đời người.","Mỗi trang sách là một nấc thang tỉnh thức: chuyển hóa áp lực thành nhẹ nhõm, đổi lo âu thành thong dong tự tại."],"speech":"Chào mừng quý anh chị học viên đến với bài giảng Hành Trình Tìm Lẽ Sống giữa Nghịch Cảnh, Tình Yêu và Kỷ Nguyên AI của Thầy Tuấn, do Jenifer DoNa tổng hợp lại. Bài học ngày 28 tháng 11 năm 2026. Đây là cuốn sách kiến tạo ý nghĩa, giúp chúng ta tìm lại chính mình và xây dựng cuộc đời an nhiên vững chãi.","reflection_question":"Giữa những lo toan bộn bề, điều gì thực sự là lý do khiến bạn muốn thức dậy mỗi sớm mai với niềm hân hoan?","has_flip":false,"youtube_id":"F07X64rE2_E","youtube_title":"Ý Nghĩa Cuộc Đời & Liệu Pháp Viktor Frankl","extra_img_desc":"Hình ảnh hoa sen phát sáng trên nền rừng rêu đại diện cho sức sống phục sinh từ bóng tối.","image_b64":"media/images/s01.webp.b64"},{"id":2,"chang_id":1,"chang_title":"Chặng 1: Khởi Nguồn & Liệu Pháp Ý Nghĩa","title":"TÂM NGUYỆN CỦA NGƯỜI THẦY","subtitle":"Thắp Sáng Ngọn Đuốc Cho Chính Mình & Muôn Người","tag":"Lời Bộc Bạch Chân Thành","quote":"“Tâm nguyện của tôi là giúp cho mọi người tìm được LẼ SỐNG cho mình.” — Thầy Tuấn","content_items":["Khát vọng chân thành: Chìa tay dẫn lối bạn quay về thắp sáng ngọn đuốc nội tâm.","Tìm được lẽ sống là tìm được chiếc neo vững chắc nhất giữa đại dương dông bão cuộc đời.","Khi đã rõ lẽ sống, mỗi việc ta làm, mỗi giọt mồ hôi rơi xuống đều ngập tràn ý nghĩa và thanh thản.","Hành trình không có phán xét hay đúng sai, chỉ có sự lắng nghe, đồng cảm và nâng đỡ chân tình."],"speech":"Tâm nguyện của tôi là giúp cho mọi người tìm được Lẽ Sống cho mình. Lời nhắn nhủ ấm áp từ Thầy Tuấn. Khi tâm ta có hướng đi rõ ràng, mọi sóng gió bên ngoài đều trở thành chất liệu để tôi luyện bản lĩnh vững vàng.","reflection_question":"Nếu phải đúc kết lẽ sống lớn nhất của cuộc đời bạn vào một câu ngắn gọn, câu nói ấy sẽ là gì?","has_flip":false,"youtube_id":"F07X64rE2_E","youtube_title":"Hành Trình Thức Tỉnh & Đi Tìm Lẽ Sống","extra_img_desc":"Bức thư pháp cổ kính ghi khắc tâm nguyện phụng sự nhân sinh.","image_b64":"media/images/s02.webp.b64"},{"id":3,"chang_id":1,"chang_title":"Chặng 1: Khởi Nguồn & Liệu Pháp Ý Nghĩa","title":"ĐỒ HÌNH NGŨ GIÁC LẼ SỐNG","subtitle":"Năm Trụ Cột Cân Bằng Nhân Sinh Hoàn Hảo","tag":"Cấu Trúc Tinh Thần","quote":"Lẽ sống không nằm ở một đỉnh cao cô độc, mà là sự hòa quyện nhịp nhàng của năm trụ cột nâng đỡ cuộc đời.","content_items":["<strong>1. Tìm Lẽ Sống:</strong> Kim chỉ nam định hướng toàn bộ hành động và khát vọng sống.","<strong>2. Tự Do Lựa Chọn:</strong> Quyền năng tối thượng làm chủ thái độ trước mọi hoàn cảnh.","<strong>3. Vượt Lên Số Phận:</strong> Bản lĩnh tôi luyện nghịch cảnh thành bệ phóng chuyển hóa.","<strong>4. Sức Khỏe Toàn Diện:</strong> Nền tảng cốt tủy nuôi dưỡng cả thân thể, tinh thần và năng lượng.","<strong>5. Tình Yêu Thương:</strong> Dòng chảy từ tâm gắn kết ta sâu sắc với gia đình và muôn loài."],"speech":"Đồ hình ngũ giác lẽ sống bao gồm năm đỉnh kết nối thiêng liêng: Tìm lẽ sống, Tự do lựa chọn, Vượt lên số phận, Sức khỏe toàn diện, và Tình yêu thương. Thiếu đi bất kỳ góc nào, ngôi nhà tâm hồn của ta đều khó lòng vững chãi.","reflection_question":"Trong năm trụ cột này, cột trụ nào trong bạn đang cần được quan tâm, chăm sóc nhiều nhất?","has_flip":false,"youtube_id":"y70QcZgL6r0","youtube_title":"Hình Học Thiêng Liêng & 5 Trụ Cột Đời Người","extra_img_desc":"Đồ hình ngũ giác phát sáng liên kết mật thiết giữa Thân - Tâm - Trí.","image_b64":"media/images/s03.webp.b64"},{"id":4,"chang_id":1,"chang_title":"Chặng 1: Khởi Nguồn & Liệu Pháp Ý Nghĩa","title":"LIỆU PHÁP Ý NGHĨA (LOGOTHERAPY)","subtitle":"Ba Con Đường Khai Mở Sức Sống Vĩnh Hằng","tag":"Di Sản Viktor Frankl","quote":"“Nếu không thể thay đổi hoàn cảnh, ta vẫn có quyền chọn thái độ sống.” — Viktor Frankl","content_items":["<strong>Đường 1: Làm việc & Cống hiến:</strong> Tạo ra giá trị qua lao động sáng tạo và phụng sự tha nhân.","<strong>Đường 2: Trải nghiệm & Tình yêu thương:</strong> Cảm nhận vẻ đẹp thiên nhiên và thấu cảm sâu sắc một con người.","<strong>Đường 3: Vượt lên nghịch cảnh:</strong> Giữ vững phẩm giá làm người ngay trong thử thách nghiệt ngã nhất.","Bất kể hoàn cảnh bên ngoài ra sao, không ai cướp đi được quyền tự do lựa chọn thái độ của bạn."],"speech":"Liệu pháp ý nghĩa Logotherapy của bác sĩ Viktor Frankl chỉ ra ba con đường: Một là làm việc và cống hiến. Hai là trải nghiệm và tình yêu thương. Ba là vượt lên nghịch cảnh. Nếu không thể thay đổi hoàn cảnh, ta vẫn luôn có quyền chọn thái độ sống.","reflection_question":"Một khó khăn nào hiện tại bạn chưa thể thay đổi bên ngoài, nhưng hoàn toàn có thể thay đổi thái độ từ bên trong?","has_flip":true,"flip_front":"Lật thẻ chiêm nghiệm Chặng 1: Bạn đang bước trên con đường nào trong ba con đường ý nghĩa?","flip_back":"Thông điệp gửi bạn: Dù đang cống hiến, đang yêu thương hay đang vượt qua nghịch cảnh, mỗi hơi thở của bạn đều mang giá trị thiêng liêng. Hãy mỉm cười và tự hào về sự kiên cường của chính mình.","youtube_id":"F07X64rE2_E","youtube_title":"Viktor Frankl & Lẽ Sống Trong Trại Tập Trung","extra_img_desc":"Mạng nơ-ron phát sáng tỏa ra 3 nhánh khai mở tâm thức con người.","image_b64":"media/images/s04.webp.b64"},{"id":5,"chang_id":2,"chang_title":"Chặng 2: Sức Khỏe Toàn Diện & Dưỡng Sinh Ngàn Năm","title":"TIẾNG CHUÔNG TỈNH THỨC","subtitle":"Lắng Nghe Tiếng Nói Của Tấm Thân Tứ Đại","tag":"Trục Sống Cột Sống","quote":"“Chỉ khi từng đốt sống đau nhói, ta mới tỉnh thức sâu sắc về giá trị vô giá của dáng đứng thẳng.”","content_items":["Nỗi đau thể chất không phải là hình phạt, mà là <strong>tín hiệu báo động yêu thương</strong> của cơ thể.","Nó thôi thúc ta dừng lại, quay về chăm sóc tấm thân quý giá trước khi quá muộn.","Cột sống là trục đỡ của đời người: cột sống vững vàng thì thần thái kiêu hãnh, sống lưng thoái hóa thì tinh thần hao mòn.","Đừng đánh đổi sức khỏe lấy tiền bạc nửa đầu đời, để rồi dùng cả gia tài mua lại chút bình an lúc xế chiều."],"speech":"Tiếng chuông tỉnh thức: Chỉ khi từng đốt sống đau nhói, ta mới tỉnh thức sâu sắc về giá trị vô giá của dáng đứng thẳng. Nỗi đau thể chất không phải là hình phạt, mà là tín hiệu yêu cầu ta quay về chăm sóc tấm thân quý giá trước khi quá muộn.","reflection_question":"Hôm nay, bạn đã lắng nghe xem cơ thể mình đang mỏi mệt ở đâu và cần bạn thả lỏng thế nào chưa?","has_flip":false,"youtube_id":"1ZYbU82GVz4","youtube_title":"Dưỡng Sinh Cột Sống & Thư Giãn Khí Huyết","extra_img_desc":"Mô hình cột sống phát quang năng lượng gắn liền thân cây đại thụ ngàn năm.","image_b64":"media/images/s05.webp.b64"},{"id":6,"chang_id":2,"chang_title":"Chặng 2: Sức Khỏe Toàn Diện & Dưỡng Sinh Ngàn Năm","title":"KIM TỰ THÁP NĂNG LƯỢNG SỐNG","subtitle":"Ba Tầng Khí Lực Tỏa Sáng Từ Bên Trong","tag":"Khí Sắc & Sinh Lực","quote":"“Thước đo sức khoẻ thực sự là năng lượng sống toả ra khi bạn bước vào một căn phòng.”","content_items":["<strong>Tầng 1: Thể chất:</strong> Thân hình khỏe mạnh, dẻo dai, gân cốt thông suốt, ăn ngon ngủ yên.","<strong>Tầng 2: Tinh thần:</strong> Trí tuệ sắc bén, tâm hồn tĩnh tại, vững vàng như núi đá trước biến động.","<strong>Tầng 3: Năng lượng sống:</strong> Sinh lực rực sáng, tỏa ra hơi ấm và sự an lành cho muôn người.","Sức khỏe đích thực là trạng thái dồi dào sinh khí để tận hưởng trọn vẹn từng khoảnh khắc hiện sinh."],"speech":"Kim tự tháp năng lượng sống gồm ba tầng: Tầng một là thể chất khỏe mạnh dẻo dai. Tầng hai là tinh thần sắc bén, tĩnh tại giữa biến động. Tầng ba là năng lượng sống sinh lực rực sáng, mang lại hơi ấm. Thước đo sức khỏe thực sự là năng lượng tỏa ra khi bạn bước vào một căn phòng.","reflection_question":"Khi tiếp xúc với người khác, bạn đang mang đến cho họ năng lượng ấm áp hay sự căng thẳng?","has_flip":false,"youtube_id":"1ZYbU82GVz4","youtube_title":"Tái Tạo Sinh Khí & Năng Lượng Chữa Lành","extra_img_desc":"Kim tự tháp năng lượng 3 tầng ánh sáng xanh ngọc bích huyền diệu.","image_b64":"media/images/s06.webp.b64"},{"id":7,"chang_id":2,"chang_title":"Chặng 2: Sức Khỏe Toàn Diện & Dưỡng Sinh Ngàn Năm","title":"DI SẢN DƯỠNG SINH NGÀN NĂM","subtitle":"Tinh Hoa Y Đạo Dân Tộc Từ Lãn Ông & Tuệ Tĩnh","tag":"Gốc Rễ Nam Dược","quote":"“Không đợi bệnh mới cuống cuồng chữa chạy. Sức khỏe phải được tích lũy bền bỉ từng ngày.”","content_items":["<strong>Hải Thượng Lãn Ông:</strong><br>• Lõi y thuật: Dưỡng cốt tủy, bồi bổ chân âm chân dương.<br>• Phương pháp: Phòng bệnh sớm từ gốc khi cơ thể vẫn còn đang tráng kiện.","<strong>Thiền sư Tuệ Tĩnh:</strong><br>• Lõi y thuật: Bế tinh dưỡng khí tồn thần.<br>• Phương pháp: Xoa bóp kinh lạc, thư giãn cột sống, hít thở sâu tĩnh lặng mỗi ban mai.","Sức khỏe là một tài khoản tiết kiệm năng lượng: tích lũy từng ngày thì thảnh thơi lúc tuổi xế chiều."],"speech":"Di sản dưỡng sinh ngàn năm của dân tộc: Hải Thượng Lãn Ông với cốt lõi dưỡng cốt tủy, phòng bệnh sớm từ gốc khi còn khỏe. Tuệ Tĩnh thiền sư với phương châm bế tinh dưỡng khí tồn thần, xoa bóp giãn lưng, hít thở sâu mỗi sáng. Không đợi bệnh mới cuống cuồng chữa chạy, sức khỏe phải được tích lũy từng ngày.","reflection_question":"Bạn đã chọn cho mình một bài tập dưỡng sinh giản dị nào để thực hành đều đặn mỗi sáng?","has_flip":false,"youtube_id":"1ZYbU82GVz4","youtube_title":"Phương Pháp Bế Tinh Dưỡng Khí Tuệ Tĩnh","extra_img_desc":"Bản họa kinh lạc và các bài thuốc dưỡng sinh cổ truyền phương Đông.","image_b64":"media/images/s07.webp.b64"},{"id":8,"chang_id":2,"chang_title":"Chặng 2: Sức Khỏe Toàn Diện & Dưỡng Sinh Ngàn Năm","title":"KỶ LUẬT NHỎ, THÀNH QUẢ LỚN","subtitle":"Bí Quyết Trường Thọ Của Tăng Quốc Phiên & Minh Triết 2600 Năm","tag":"Sức Bền Thói Quen","quote":"“Sức khoẻ không đến trong một sớm một chiều. Nó là quá trình bền bỉ suốt 2,600 năm.”","content_items":["Danh thần <strong>Tăng Quốc Phiên</strong> dẻo dai, minh mẫn tới tuổi 61 nhờ 2 việc nhỏ mỗi tối: <strong>Ngâm chân nước ấm</strong> và <strong>đi bộ nghìn bước</strong>.","<strong>Công thức vàng:</strong><br>20 phút vận động nhẹ mỗi ngày x 365 ngày >>> Vượt trội hơn hẳn việc nằm ì cả tuần rồi tập dồn dập kiệt sức cuối tuần.","Mưa dầm thấm lâu: Kỷ luật nhỏ nhưng kiên trì đều đặn sẽ tạo nên kỳ tích sức khỏe phi thường.","Cơ thể cần sự đều đặn như nhịp tim, không cần những cơn xung kích bộc phát rồi buông xuôi."],"speech":"Kỷ luật nhỏ, thành quả lớn. Tăng Quốc Phiên giữ thân thể dẻo dai tới tuổi 61 nhờ hai việc nhỏ mỗi tối: ngâm chân nước ấm và đi bộ nghìn bước. Hai mươi phút vận động nhẹ mỗi ngày nhân ba trăm sáu mươi lăm ngày vượt trội hơn nhiều so với tập dồn dập kiệt sức vào cuối tuần. Sức khỏe không đến trong một sớm một chiều, nó là quá trình bền bỉ suốt hai nghìn sáu trăm năm.","reflection_question":"Việc nhỏ nào chỉ tốn 15 phút mỗi tối mà bạn cam kết sẽ duy trì liên tục từ hôm nay?","has_flip":false,"youtube_id":"1ZYbU82GVz4","youtube_title":"Thói Quen Ngâm Chân & Đi Bộ Dưỡng Thân","extra_img_desc":"Đường nét phát sáng biểu trưng cho dòng năng lượng tuần hoàn qua bước chân.","image_b64":"media/images/s08.webp.b64"},{"id":9,"chang_id":2,"chang_title":"Chặng 2: Sức Khỏe Toàn Diện & Dưỡng Sinh Ngàn Năm","title":"HỘI ĐỒNG BÁC SĨ AI","subtitle":"Kết Nối HUD Chẩn Đoán Số Với Tinh Hoa Cổ Truyền","tag":"Y Học Tương Lai","quote":"“Kết nối trí tuệ nhân tạo với tinh hoa y học cổ truyền, kiến tạo sức khỏe bền vững.”","content_items":["<strong>1. Quan Sát (Vision):</strong> Dùng camera thông minh phân tích dáng ngồi và đường cong cột sống.","<strong>2. Hội Chẩn (Skill Prompting):</strong> Tạo kịch bản hỏi đáp chuyên sâu để theo dõi triệu chứng thể chất.","<strong>3. Phản Biện (Counter Questions):</strong> Yêu cầu AI đặt câu hỏi ngược lại về thói quen ăn uống, giấc ngủ.","<strong>4. Điều Chỉnh (Micro Habits):</strong> Thiết lập lịch nhắc nhở đứng dậy vươn mình, uống nước ấm mỗi 30 phút."],"speech":"Hội đồng bác sĩ AI chẩn đoán thông minh: Bước một, Quan sát, dùng camera phân tích dáng ngồi. Bước hai, Hội chẩn, tạo kịch bản nhập triệu chứng. Bước ba, Phản biện, yêu cầu AI đặt câu hỏi ngược lại. Bước bốn, Điều chỉnh, đứng dậy vươn mình mỗi ba mươi phút. Kết nối trí tuệ nhân tạo với tinh hoa y học cổ truyền, kiến tạo sức khỏe bền vững.","reflection_question":"Bạn đã từng nghĩ đến việc dùng AI làm người trợ lý sức khỏe nhắc nhở thói quen lành mạnh mỗi ngày chưa?","has_flip":false,"youtube_id":"2eWuYf-aZE4","youtube_title":"Ứng Dụng AI Chăm Sóc Sức Khỏe Chủ Động","extra_img_desc":"Giao diện HUD công nghệ phân tích dáng vóc kết hợp thảo dược phương Đông.","image_b64":"media/images/s09.webp.b64"},{"id":10,"chang_id":2,"chang_title":"Chặng 2: Sức Khỏe Toàn Diện & Dưỡng Sinh Ngàn Năm","title":"VỮNG THÂN, NHẸ TÂM","subtitle":"Đóa Sen Nở Rộ Giữa Làn Ranh Sinh Tồn Mong Manh","tag":"Phao Cứu Sinh Cuộc Đời","quote":"“Giữ thân dẻo dai, giữ tâm thật nhẹ nhàng. Ngôn ngữ cơ thể khỏe mạnh và rạng rỡ chính là chiếc phao cứu sinh, cứu mạng ta ở những ranh giới sinh tồn mong manh nhất.”","content_items":["Dáng đi ngay ngắn, ánh mắt ấm áp toát lên năng lượng của một người làm chủ sinh mệnh.","Trong lúc gian nguy, chính sức sống bền bỉ từ thân xác sẽ thuyết phục hoàn cảnh nhường bước cho bạn.","Thân là ngôi đền thiêng của linh hồn. Hãy giữ cho ngôi đền luôn sạch sẽ, vững chãi và tràn ngập ánh sáng.","Khép lại Chặng 2: Bạn đã nắm trong tay chiếc móng vững chắc của Thân để nâng đỡ Tâm và Trí."],"speech":"Giữ thân dẻo dai, giữ tâm thật nhẹ nhàng. Ngôn ngữ cơ thể khỏe mạnh và rạng rỡ chính là chiếc phao cứu sinh, cứu mạng ta ở những ranh giới sinh tồn mong manh nhất. Hãy nâng niu cơ thể mình như một đóa sen ngát hương giữa đời thường.","reflection_question":"Ngay lúc này, hãy thả lỏng hai vai, hít một hơi thật sâu và mỉm cười với chính mình. Bạn cảm thấy thế nào?","has_flip":true,"flip_front":"Lật thẻ chiêm nghiệm Chặng 2: Lời hứa của bạn với cơ thể của mình là gì?","flip_back":"Lời nhắc nhở: Thân thể này là người bạn trung thành nhất đã đi cùng bạn qua bao giông bão mà chưa từng than van một lời. Hãy yêu thương và trân quý nó từ ngày hôm nay.","youtube_id":"1ZYbU82GVz4","youtube_title":"Đóa Sen Tĩnh Tại & Bình An Nội Tâm","extra_img_desc":"Đóa sen công nghệ nở rộ rực rỡ giữa làn sương mờ ảo của đại ngàn.","image_b64":"media/images/s10.webp.b64"},{"id":11,"chang_id":3,"chang_title":"Chặng 3: Tình Yêu Thương, Từ Tâm & Chữa Lành","title":"CHÌA KHÓA CỦA SỰ THẤU HIỂU","subtitle":"Tình Yêu Là Cửa Ngõ Duy Nhất Chạm Tới Chiều Sâu Nhân Loại","tag":"Trái Tim Rực Sáng","quote":"“Muốn giao tiếp tốt, dạy học tốt, hay thậm chí ra lệnh cho AI tốt, trước tiên phải có tình yêu thương.”","content_items":["Tình yêu là cách duy nhất để thấu hiểu đến tận cùng bản chất của một con người.","<strong>Quy luật tất yếu:</strong><br>• Không có tình yêu → Không thể có thấu hiểu.<br>• Không có thấu hiểu → Sinh ra xung đột, chiến tranh, oán trách và cô độc.","Khi tiếp cận với bất kỳ ai—kể cả AI—nếu bắt đầu bằng tâm thế yêu thương, ta sẽ nhận lại kết quả nhiệm màu.","Tình thương là tần số rung động cao nhất giúp hóa giải mọi ngăn cách định kiến."],"speech":"Chìa khóa của sự thấu hiểu: Tình yêu là cách duy nhất để thấu hiểu đến tận cùng một con người. Không có tình yêu dẫn đến không có thấu hiểu. Không thấu hiểu dẫn đến xung đột, chiến tranh, oán trách. Muốn giao tiếp tốt, dạy học tốt, hay thậm chí ra lệnh cho AI tốt, trước tiên phải có tình yêu thương.","reflection_question":"Ai là người bạn cảm thấy khó thấu hiểu nhất? Nếu nhìn họ bằng đôi mắt tình thương, bạn sẽ thấy điều gì?","has_flip":false,"youtube_id":"nj73T9wM4x4","youtube_title":"Nghệ Thuật Lắng Nghe & Thấu Hiểu Bằng Trái Tim","extra_img_desc":"Đôi bàn tay cổ thụ nâng niu trái tim ánh sáng kết tinh từ vạn vật.","image_b64":"media/images/s11.webp.b64"},{"id":12,"chang_id":3,"chang_title":"Chặng 3: Tình Yêu Thương, Từ Tâm & Chữa Lành","title":"HÀNH TRANG TỪ TÂM","subtitle":"Sức Mạnh Vô Biên Của Trái Tim Từ Bi Không Hận Thù","tag":"Đạo Tràng Hòa Bình","quote":"“Từ Tâm không phải là sự yếu đuối. Nó là sức mạnh kiến tạo bình an, là đạo tràng chữa lành hàng trăm nghìn người từ mọi chiến tuyến.”","content_items":["<strong>Thiền sư Thích Nhất Hạnh</strong> mang pháp danh <em>Từ Tâm</em> bước qua 40 năm lưu vong dông bão mà lòng không vướng bận một tia oán hận.","Từ tâm là lòng dũng cảm tối thượng: dũng cảm tha thứ, dũng cảm lắng nghe nỗi đau của kẻ từng làm tổn thương mình.","Một người có từ tâm có thể tạo ra từ trường an lành, xoa dịu vết thương của hàng vạn tâm hồn tuyệt vọng.","Hòa bình không phải là sự vắng bóng tiếng súng, mà là sự hiện diện của tình thương trong tim mỗi người."],"speech":"Hành trang từ tâm: Thiền sư Thích Nhất Hạnh mang theo pháp danh Từ Tâm, đi qua bốn mươi năm lưu vong dông bão mà không mang lòng oán hận. Từ Tâm không phải là sự yếu đuối. Nó là sức mạnh kiến tạo bình an, là đạo tràng chữa lành hàng trăm nghìn người từ mọi chiến tuyến.","reflection_question":"Có nỗi ấm ức cũ kỹ nào bạn đã sẵn sàng buông bỏ để trả lại bình an cho tâm hồn mình?","has_flip":false,"youtube_id":"nj73T9wM4x4","youtube_title":"Pháp Thoại Thiền Sư Thích Nhất Hạnh Về Lòng Từ Bi","extra_img_desc":"Vòng hào quang bảo bọc bước chân hành giả giữa rừng thiền tĩnh mịch.","image_b64":"media/images/s12.webp.b64"},{"id":13,"chang_id":3,"chang_title":"Chặng 3: Tình Yêu Thương, Từ Tâm & Chữa Lành","title":"BIẾN NỖI ĐAU THÀNH KẾT NỐI","subtitle":"Chữ Tâm Kia Mới Bằng Ba Chữ Tài","tag":"Chuyển Hóa Nỗi Đau","quote":"“Nỗi đau thể chất hay tinh thần là chiếc chìa khóa giúp ta chạm vào nỗi khổ ẩn sâu sau ánh mắt của người thương. Chữ tâm kia mới bằng ba chữ tài.”","content_items":["<strong>Tư Mã Thiên:</strong> Dùng nỗi đau nhục thể xác mở rộng tấm lòng trắc ẩn, viết nên 130 thiên <em>Sử Ký</em> lưu danh muôn thuở.","<strong>Đại thi hào Nguyễn Du:</strong> Hóa nỗi đau cá nhân thành tiếng khóc thương kiếp người trong kiệt tác <em>Truyện Kiều</em>.","Nếu chưa từng nếm trải cay đắng, ta khó lòng thấu cảm giọt nước mắt của tha nhân.","Hãy để vết thương trở thành cửa sổ mở ra lòng trắc ẩn, đừng biến nó thành bức tường cô lập chính mình."],"speech":"Biến nỗi đau thành kết nối: Tư Mã Thiên dùng nỗi đau mở rộng trái tim viết một trăm ba mươi thiên Sử Ký. Nguyễn Du hóa nỗi đau cá nhân thành tiếng khóc thương kiếp người trong Truyện Kiều. Nỗi đau thể chất hay tinh thần là chiếc chìa khóa giúp ta chạm vào nỗi khổ ẩn sâu sau ánh mắt của người thương. Chữ tâm kia mới bằng ba chữ tài.","reflection_question":"Vết thương nào trong quá khứ đã giúp bạn trở nên thấu hiểu và bao dung hơn với mọi người xung quanh?","has_flip":false,"youtube_id":"nj73T9wM4x4","youtube_title":"Chuyển Hóa Khổ Đau Thành Năng Lượng Yêu Thương","extra_img_desc":"Xích sắt đứt gãy hóa thành những cuốn sách cổ phát sáng rực rỡ.","image_b64":"media/images/s13.webp.b64"},{"id":14,"chang_id":3,"chang_title":"Chặng 3: Tình Yêu Thương, Từ Tâm & Chữa Lành","title":"GIỌT NƯỚC ĐÁNH THỨC HẠT MẦM","subtitle":"Ánh Mắt Tin Yêu Khai Mở Viên Ngọc Tiềm Ẩn","tag":"Phép Màu Tình Thương","quote":"“Đừng nhìn bạn đời, con cái hay đồng đội qua lối cũ. Hãy dùng ánh mắt tin yêu—đó là giọt nước đánh thức viên ngọc bên trong họ.”","content_items":["Cô giáo <strong>Anne Sullivan</strong> bằng tình thương nhẫn nại đã đánh thức ngôn ngữ đang ngủ sâu của cô bé mù, điếc <strong>Helen Keller</strong>, kiến tạo nên học giả vĩ đại.","Con người chỉ có thể lớn lên và tỏa sáng trong bầu không khí của sự tin cậy và tôn trọng.","Khi ta gán nhãn mác 'vụng về' hay 'bảo thủ', ta đang bóp nghẹt hạt mầm phát triển của người khác.","Hãy là giọt nước trong lành tưới mát niềm tin, đánh thức hạt giống lương thiện trong những người đồng hành."],"speech":"Giọt nước đánh thức hạt mầm: Cô giáo Anne Sullivan bằng tình thương đã đánh thức ngôn ngữ đang ngủ sâu của cô bé mù điếc Helen Keller, tạo nên một học giả vĩ đại. Đừng nhìn bạn đời, con cái hay đồng đội qua lối cũ. Hãy dùng ánh mắt tin yêu, đó là giọt nước đánh thức viên ngọc bên trong họ.","reflection_question":"Người thân nào của bạn đang rất cần nhận được một ánh mắt tin tưởng và lời khích lệ lúc này?","has_flip":false,"youtube_id":"nj73T9wM4x4","youtube_title":"Câu Chuyện Cảm Động Về Anne Sullivan & Helen Keller","extra_img_desc":"Giọt nước ánh sáng kỹ thuật số tưới đẫm hạt mầm nảy lộc trên gỗ mục.","image_b64":"media/images/s14.webp.b64"},{"id":15,"chang_id":3,"chang_title":"Chặng 3: Tình Yêu Thương, Từ Tâm & Chữa Lành","title":"THỰC HÀNH TÌNH YÊU NGAY BÂY GIỜ","subtitle":"Ta Chỉ Đi Qua Cuộc Đời Này Có Một Lần Thôi","tag":"Hành Động Tức Thời","quote":"“Nếu có việc tử tế, hãy làm ngay. Ta chỉ đi qua cuộc đời này một lần, không quay lại con đường này lần nào nữa.”","content_items":["Đừng trì hoãn sự tử tế. <strong>Ngay lúc này:</strong> Hãy gửi một tin nhắn ấm áp cho người bạn trân trọng.","Mở rộng trái tim tha thứ cho người từng làm ta đau đớn: để giải thoát và trả lại tự do cho chính linh hồn mình.","Tình yêu không phải là cảm xúc trừu tượng; tình yêu là những hành động cụ thể, giản dị và hiện tiền.","Khép lại Chặng 3: Khi trái tim ngập tràn yêu thương, bạn đã có chiếc chìa khóa vạn năng vượt mọi nghịch cảnh."],"speech":"Thực hành tình yêu: Nếu có việc tử tế, hãy làm ngay. Ta chỉ đi qua cuộc đời này một lần, không quay lại con đường này lần nào nữa. Gửi một tin nhắn yêu thương ngay lúc này. Tha thứ cho người làm ta tổn thương để tự giải phóng chính mình.","reflection_question":"Ngay sau giây phút này, bạn sẽ cầm điện thoại lên và nhắn tin hoặc gọi điện cho ai?","has_flip":true,"flip_front":"Lật thẻ chiêm nghiệm Chặng 3: Ai là người xứng đáng nhận được lời biết ơn chân thành nhất của bạn?","flip_back":"Hành động ngay: Đừng giữ lời yêu thương trong lòng. Hãy nói ra, viết ra hoặc trao một cái ôm ấm áp. Cuộc đời ngắn ngủi lắm, yêu thương không bao giờ là quá nhiều.","youtube_id":"nj73T9wM4x4","youtube_title":"Thực Hành Tha Thứ & Chữa Lành Nội Tâm","extra_img_desc":"Những bức thư niêm phong sáp và thông điệp yêu thương tỏa sáng lung linh.","image_b64":"media/images/s15.webp.b64"},{"id":16,"chang_id":4,"chang_title":"Chặng 4: Tự Do Lựa Chọn & Bản Lĩnh Vượt Nghịch Cảnh","title":"QUYỀN TỰ DO TỐI HẬU","subtitle":"Ngọn Đèn Bất Diệt Trong Ngục Tù Hoàn Cảnh","tag":"Quyền Năng Bất Khả Xâm Phạm","quote":"“Người ta có thể lấy đi của một người mọi thứ, trừ một điều: sự tự do trong việc lựa chọn thái độ sống trong bất kỳ hoàn cảnh nào.”","content_items":["Người khác có thể tước đoạt tài sản, giam cầm thể xác, nhưng <strong>không ai chạm tới được thái độ sống trong tâm trí bạn</strong>.","Bạn là vị thẩm phán tối cao quyết định việc mình sẽ khuất phục hay hiên ngang ngẩng cao đầu.","Thế lực bên ngoài chỉ làm chủ được hoàn cảnh; chính bạn mới là thuyền trưởng con tàu nội tâm của mình.","Nhận ra quyền tự do tối hậu là lúc bạn chấm dứt tư duy đóng vai nạn nhân của số phận."],"speech":"Quyền tự do tối hậu: Người ta có thể lấy đi của một người mọi thứ, trừ một điều, đó là sự tự do trong việc lựa chọn thái độ sống trong bất kỳ hoàn cảnh nào. Bạn quyết định việc mình sẽ khuất phục, hay ngẩng cao đầu trước thế lực đang đe dọa cướp đi sự tự do bên trong.","reflection_question":"Có điều gì đang khiến bạn cảm thấy bế tắc? Bạn có nhận ra mình vẫn nắm quyền chọn thái độ trước nó?","has_flip":false,"youtube_id":"y70QcZgL6r0","youtube_title":"Triết Lý Khắc Kỷ & Quyền Tự Do Thái Độ Sống","extra_img_desc":"Viên ngọc năng lượng rực sáng hiên ngang giữa vòng gai thép sắc nhọn.","image_b64":"media/images/s16.webp.b64"},{"id":17,"chang_id":4,"chang_title":"Chặng 4: Tự Do Lựa Chọn & Bản Lĩnh Vượt Nghịch Cảnh","title":"TIỂU VŨ TRỤ NỘI TÂM","subtitle":"Pháo Đài Bất Khả Xâm Phạm Của Những Bậc Đại Trí","tag":"Lâu Đài Trong Giọt Nước","quote":"“Dù bối cảnh bên ngoài có là bão tuyết khắc nghiệt, bên trong ta vẫn có thể nở hoa ấm áp yêu thương.”","content_items":["<strong>Hoàng đế La Mã Marcus Aurelius:</strong> Giữa sa trường khói lửa và đại dịch Antonine, ngài lui về góc tĩnh lặng viết nên tuyệt tác <em>Suy Tưởng</em>.","<strong>Bác sĩ Viktor Frankl:</strong> Giữa mùa đông Auschwitz cắt da, ngài nép vào tiểu vũ trụ ấm áp, hình dung nụ cười người vợ để nuôi dưỡng ý chí sinh tồn.","Bên trong mỗi chúng ta luôn có một khu vườn bất tử không bão tố nào tàn phá nổi.","Lui về tiểu vũ trụ ấy để sạc lại năng lượng, tìm lại an nhiên mỗi khi giông gió bủa vây."],"speech":"Tiểu vũ trụ nội tâm: Marcus Aurelius giữa chiến trận và đại dịch, lui về nội tâm viết Suy Tưởng. Viktor Frankl giữa giá rét cắt da, lui vào tiểu vũ trụ ấm áp, hình dung nụ cười người thương để sinh tồn. Dù bối cảnh bên ngoài có là bão tuyết khắc nghiệt, bên trong ta vẫn có thể nở hoa ấm áp yêu thương.","reflection_question":"Tiểu vũ trụ bên trong bạn hiện đang bình an hay đang bị xáo động bởi ồn ào bên ngoài?","has_flip":false,"youtube_id":"y70QcZgL6r0","youtube_title":"Marcus Aurelius & Suy Tưởng Về Nội Tâm","extra_img_desc":"Tòa lâu đài pha lê trôi bồng bềnh bên trong giọt hổ phách vàng rực.","image_b64":"media/images/s17.webp.b64"},{"id":18,"chang_id":4,"chang_title":"Chặng 4: Tự Do Lựa Chọn & Bản Lĩnh Vượt Nghịch Cảnh","title":"KHOẢNG LẶNG KIẾN TẠO","subtitle":"Khoảng Không Gian Vàng Giữa Kích Thích Và Phản Ứng","tag":"Quyền Tự Do Tối Thượng","quote":"“Trong khoảng trống đó, đặt quyền tự do tối thượng của ta. Đừng làm con rối để người khác giật dây bằng những lời phán xét.”","content_items":["Mô hình vận hành của bậc trí huệ:<br><strong>[Biến Cố Bên Ngoài] → [KHOẢNG LẶNG NỘI TÂM] → [Phản Ứng Của Ta]</strong>","Kẻ bốc đồng phản ứng ngay lập tức theo bản năng, biến mình thành con rối chịu sự thao túng của ngoại cảnh.","Người tỉnh thức biết giữ lại một khoảng lặng: dừng lại 3 giây, hít sâu một hơi thở rồi mới phản hồi sáng suốt.","Chính khoảng lặng kiến tạo đó là nơi ngự trị của sự tự do, phẩm giá và bản lĩnh của bạn."],"speech":"Khoảng lặng kiến tạo: Giữa biến cố tác động bên ngoài và phản ứng của ta luôn có một không gian trống. Trong khoảng trống đó, đặt quyền tự do tối thượng của ta. Đừng làm con rối để người khác giật dây bằng những lời phán xét hay cơn giận dữ nhất thời.","reflection_question":"Lần gần nhất bạn kịp dừng lại trong khoảng lặng trước khi nổi giận, kết quả đã thay đổi kỳ diệu ra sao?","has_flip":false,"youtube_id":"y70QcZgL6r0","youtube_title":"Khoảng Không Gian Giữa Kích Thích & Phản Ứng","extra_img_desc":"Cổng xoáy năng lượng cân bằng giữa tác động bên ngoài và tâm thức bên trong.","image_b64":"media/images/s18.webp.b64"},{"id":19,"chang_id":4,"chang_title":"Chặng 4: Tự Do Lựa Chọn & Bản Lĩnh Vượt Nghịch Cảnh","title":"TƯ TƯỞNG KHÔNG THÔNG...","subtitle":"...Vác Bình Tông Cũng Nặng Trĩu Đôi Vai","tag":"Thông Suốt Ý Nghĩ","quote":"“Cùng một chiếc bình tông, khi lòng ấm ức thì vai nặng trĩu. Khi tư tưởng thông suốt, ta kéo pháo lên đồi cao nhẹ tựa lông hồng.”","content_items":["Sức nặng thực sự không nằm ở đồ vật hay công việc, mà nằm ở <strong>tâm trạng ấm ức, bực bội</strong> trong lòng người mang vác.","Khi tâm bất mãn, việc nhỏ như chiếc bình tông cũng biến thành gánh nặng ngàn cân.","Khi tư tưởng đã thông suốt lý tưởng, hiểm nguy như kéo pháo Điện Biên cũng hóa nhẹ tựa lông hồng.","<strong>Bài học:</strong> Làm thông tư tưởng trước khi bắt tay giải quyết mâu thuẫn hay thậm chí trước khi giao tiếp với AI."],"speech":"Tư tưởng không thông, vác bình tông cũng nặng. Cùng một chiếc bình tông, khi lòng ấm ức thì vai nặng trĩu. Khi tư tưởng thông suốt, ta kéo pháo lên đồi cao nhẹ tựa lông hồng. Hãy làm thông tư tưởng trước khi bắt tay vào giải quyết mâu thuẫn hay thậm chí trước khi giao tiếp với AI.","reflection_question":"Có điều gì đang làm bạn cảm thấy 'nặng vai' hôm nay? Căn nguyên thực sự có phải đến từ suy nghĩ trong tâm?","has_flip":false,"youtube_id":"y70QcZgL6r0","youtube_title":"Khai Thông Tư Tưởng & Giải Phóng Gánh Nặng Tâm Lý","extra_img_desc":"Trang sách mở ra sự đối lập giữa bình tông xiềng xích và bình nước phát quang tự do.","image_b64":"media/images/s19.webp.b64"},{"id":20,"chang_id":4,"chang_title":"Chặng 4: Tự Do Lựa Chọn & Bản Lĩnh Vượt Nghịch Cảnh","title":"TÒ MÒ THAY VÌ SỢ HÃI","subtitle":"Lớp Vỏ Bọc Tinh Thần Sinh Tồn Đỉnh Cao","tag":"Chuyển Đổi Tâm Thế","quote":"“Tò mò xem cơ thể phản ứng ra sao, tò mò xem nghịch cảnh dẫn đến đâu. Nó giúp ta tách mình ra khỏi hiện thực thảm khốc, tạo một lớp vỏ bọc bảo vệ tinh thần.”","content_items":["Khi đối diện với hiểm nguy, sự sợ hãi làm đóng băng trí não, đẩy con người vào kiệt quệ.","Ngược lại, <strong>sự tò mò khoa học</strong> biến ta thành người quan sát: Tò mò xem cơ thể xoay xở ra sao, nghịch cảnh dạy ta bài học gì.","Tâm thế tò mò tạo ra khoảng cách an toàn, bảo vệ tinh thần ta không bị chìm sâu vào hố đen đau khổ.","Thay câu hỏi <em>'Tại sao lại là tôi?'</em> bằng câu hỏi đầy sức mạnh: <em>'Thú vị đây, cuộc đời đang muốn rèn luyện bản lĩnh gì ở mình?'</em>"],"speech":"Tò mò thay vì sợ hãi: Khi đối diện với cái chết hay nghịch cảnh, điều giúp con người sinh tồn không phải là sợ hãi, mà là sự tò mò. Tò mò xem cơ thể phản ứng ra sao, tò mò xem nghịch cảnh dẫn đến đâu. Nó giúp ta tách mình ra khỏi hiện thực thảm khốc, tạo một lớp vỏ bọc bảo vệ tinh thần vững chãi.","reflection_question":"Thay vì lo lắng về một sự thay đổi sắp tới, bạn có thể tò mò điều gì thú vị từ nó?","has_flip":false,"youtube_id":"y70QcZgL6r0","youtube_title":"Tư Duy Tò Mò Hóa Giải Nỗi Sợ","extra_img_desc":"Dấu hỏi chấm phát quang biến thành chiếc khiên chắn làn mưa tên hiểm nguy.","image_b64":"media/images/s20.webp.b64"},{"id":21,"chang_id":4,"chang_title":"Chặng 4: Tự Do Lựa Chọn & Bản Lĩnh Vượt Nghịch Cảnh","title":"NGHỊCH CẢNH KIẾN TẠO CỐT LÕI","subtitle":"Cây Lim Vách Núi & Thớ Gỗ Chịu Lực Ngàn Năm","tag":"Dùng Nhân Như Dùng Mộc","quote":"“Giống như cây lim trên vách núi, con người phải chịu bão táp mới có những thớ vân xoắn nén đặc, gánh vác được cơ đồ.”","content_items":["Cây mọc êm ấm trong thung lũng tuy lớn nhanh nhưng thớ gỗ xốp rỗng, bão tới là gãy đổ.","Cây lim ngàn năm bám chặt trên vách núi, chịu đựng nắng rát mưa gào, tạo nên thớ vân xoắn cuộn — đó chính là <strong>Gỗ chịu lực (Stress Wood)</strong> quý giá.","Nghịch cảnh không đến để hủy diệt bạn; nghịch cảnh đến để nén chặt những thớ cốt cách bên trong bạn.","Người từng bước qua phong ba mới có bờ vai vững chãi để gánh vác cơ đồ và bảo bọc gia đình."],"speech":"Nghịch cảnh kiến tạo cốt lõi, dùng nhân như dùng mộc. Cây gỗ phải có vỏ bọc và thớ gỗ chịu lực. Giống như cây lim trên vách núi, con người phải chịu bão táp mới có những thớ vân xoắn nén đặc, gánh vác được cơ đồ. Đừng sợ nghịch cảnh, hãy biết ơn nó vì đã trui rèn nên bạn của ngày hôm nay.","reflection_question":"Nghịch cảnh lớn nhất bạn từng trải qua đã tạo nên 'thớ gỗ chịu lực' tuyệt vời nào trong bạn?","has_flip":false,"youtube_id":"y70QcZgL6r0","youtube_title":"Sức Bền & Khả Năng Thích Ứng Của Cây Lim Vách Núi","extra_img_desc":"Mặt cắt thân gỗ cổ thụ với thớ gỗ chịu lực xoắn ốc nén chặt ngàn năm.","image_b64":"media/images/s21.webp.b64"},{"id":22,"chang_id":4,"chang_title":"Chặng 4: Tự Do Lựa Chọn & Bản Lĩnh Vượt Nghịch Cảnh","title":"NGỌN LỬA VÀ CƠN GIÓ","subtitle":"Biến Gió Ngược Thành Dưỡng Khí Thổi Bùng Khát Vọng","tag":"Quy Luật Sóng Gió","quote":"“Đừng cầu một cuộc đời không sóng gió. Hãy giữ ngọn lửa lý tưởng của mình đủ lớn, để gió ngược chỉ thổi bùng sức sống của bạn.”","content_items":["Cùng một cơn gió: Gió thổi tắt que diêm yếu ớt le lói, nhưng lại <strong>thổi bùng ngọn lửa lớn ngút trời cao</strong>.","Vấn đề chưa bao giờ là độ mạnh của cơn gió bên ngoài, mà nằm ở độ lớn ngọn lửa bên trong bạn.","Nếu tâm nguyện nhỏ nhoi, một lời chỉ trích nhỏ cũng đủ dập tắt nhiệt huyết.","Nếu lý tưởng sống phụng sự đủ cháy bỏng, mọi trở ngại chỉ là nhiên liệu tiếp thêm sức mạnh cho bạn bay xa."],"speech":"Ngọn lửa và cơn gió: Gió thổi tắt que diêm yếu ớt, nhưng thổi bùng ngọn lửa lớn ngút trời. Đừng cầu một cuộc đời không sóng gió. Hãy giữ ngọn lửa lý tưởng của mình đủ lớn, để gió ngược chỉ thổi bùng sức sống của bạn. Hãy là ngọn lửa, đừng là que diêm.","reflection_question":"Ngọn lửa lý tưởng bên trong bạn hiện tại đang sáng rực như thế nào trước những cơn gió đời?","has_flip":false,"youtube_id":"y70QcZgL6r0","youtube_title":"Hãy Là Ngọn Lửa Bùng Cháy Trong Gió Ngược","extra_img_desc":"Cơn gió lượn sóng kết nối que diêm nhỏ bé với ngọn lửa hồng rực sáng.","image_b64":"media/images/s22.webp.b64"},{"id":23,"chang_id":4,"chang_title":"Chặng 4: Tự Do Lựa Chọn & Bản Lĩnh Vượt Nghịch Cảnh","title":"SỨC MẠNH CỦA NGÔN TỪ","subtitle":"Thay Ngôn Từ — Đổi Cuộc Sống | Thay Câu Chuyện — Đổi Cuộc Đời","tag":"Ngôn Từ Danh Thép","quote":"“Tập trung vào giải pháp, kể cho mình nghe câu chuyện của sự phi thường.”","content_items":["<strong>Thái úy Lý Thường Kiệt:</strong> Dùng bài thơ thần đanh thép <em>'Nam quốc sơn hà'</em> chặn đứng ý chí giặc thay vì than vãn yếu thế.","<strong>Tổng thống Franklin Roosevelt:</strong> Tuyên bố bất hủ <em>'Điều duy nhất chúng ta phải sợ chính là nỗi sợ'</em>, dập tắt cơn hoảng loạn thời Đại Suy Thoái.","Ngôn từ bạn tự nói với mình mỗi ngày đang âm thầm điêu khắc nên số phận bạn.","Dừng ngay những lời tự trách than vãn; thay bằng những câu khẳng định hành động và bản lĩnh."],"speech":"Sức mạnh của ngôn từ: Thay ngôn từ, đổi cuộc sống. Thay câu chuyện, đổi cuộc đời. Lý Thường Kiệt dùng ngôn từ đanh thép chặn đứng giặc ngoại xâm thay vì kêu than yếu thế. Roosevelt với câu nói: Điều duy nhất chúng ta phải sợ chính là nỗi sợ, đã chặn đứng hoảng loạn thời Đại Suy Thoái. Hãy tập trung vào giải pháp, kể cho mình nghe câu chuyện của sự phi thường.","reflection_question":"Câu chuyện bạn tự kể cho mình nghe mỗi khi gặp khó là một khúc ca tự tin hay lời than thở?","has_flip":false,"youtube_id":"y70QcZgL6r0","youtube_title":"Sức Mạnh Cải Biến Của Ngôn Từ Tích Cực","extra_img_desc":"Bản khắc thơ Nam Quốc Sơn Hà đối xứng cùng chiếc micro thời đại số.","image_b64":"media/images/s23.webp.b64"},{"id":24,"chang_id":4,"chang_title":"Chặng 4: Tự Do Lựa Chọn & Bản Lĩnh Vượt Nghịch Cảnh","title":"CHINH PHỤC HỖN LOẠN","subtitle":"Cầm Thước Đo Nội Tâm: 'Đây Đo Đời Đếch Để Đời Đo'","tag":"Bản Lĩnh Trật Tự","quote":"“Mọi sự thay đổi đều gây hỗn loạn ban đầu. Đừng chạy trốn. Quan sát quy luật, cầm thước đo nội tâm: Đây đo đời đếch để đời đo.”","content_items":["<strong>Đức vua Ngô Quyền:</strong> Tò mò quan sát thủy triều sông Bạch Đằng, lập thế trận cọc gỗ đánh tan quân giặc.","<strong>Hoàng đế Quang Trung:</strong> Tái lập trật tự bằng kỷ luật võng cáng thần tốc hành quân chỉ trong 5 ngày Tết.","Khi thời cuộc xáo động, kẻ yếu thế hoảng loạn chạy trốn; bậc thức giả bình thản quan sát quy luật tự nhiên.","Nắm giữ cây thước đo giá trị nội tâm, không bao giờ để miệng lưỡi thế gian đo lường phẩm cách của bạn."],"speech":"Chinh phục hỗn loạn: Ngô Quyền tò mò quan sát thủy triều, lập thế trận cọc gỗ. Quang Trung tái lập trật tự giang sơn bằng kỷ luật võng cáng thần tốc trong năm ngày Tết. Mọi sự thay đổi đều gây hỗn loạn ban đầu. Đừng chạy trốn. Quan sát quy luật, cầm thước đo nội tâm: Đây đo đời đếch để đời đo.","reflection_question":"Cây thước đo thành công và hạnh phúc của riêng bạn được định nghĩa bằng điều gì?","has_flip":false,"youtube_id":"y70QcZgL6r0","youtube_title":"Bản Lĩnh Ngô Quyền & Quang Trung Chinh Phục Hỗn Loạn","extra_img_desc":"Rễ cây cổ thụ uốn mình hòa nhập vào mạng lưới hình học trật tự.","image_b64":"media/images/s24.webp.b64"},{"id":25,"chang_id":4,"chang_title":"Chặng 4: Tự Do Lựa Chọn & Bản Lĩnh Vượt Nghịch Cảnh","title":"TRẢI NGHIỆM LÀ TÀI SẢN","subtitle":"Thước Đo Cuộc Đời Nằm Ở Chiều Sâu & Độ Vững Chãi","tag":"Rương Báu Trải Nghiệm","quote":"“Thước đo cuộc đời không phải là sự nhàn hạ, mà là độ vững chãi, chiều sâu và sự phong phú của trải nghiệm.”","content_items":["<strong>Thomas Edison:</strong> 9,900 lần thử sai không phải thất bại, mà là kho dữ liệu quý giá mở đường phát minh bóng đèn thắp sáng nhân loại.","<strong>Bác học Lê Quý Đôn:</strong> Lặn lội thực địa chục năm trời để viết nên bộ bách khoa đồ sộ <em>Vân Đài Loại Ngữ</em>.","Một cuộc đời phẳng lặng không sóng gió chỉ tạo nên một tâm hồn nhạt nhòa.","Mỗi vết sẹo thử thách đều là viên ngọc lấp lánh trong rương báu trải nghiệm đời bạn."],"speech":"Trải nghiệm là tài sản: Thomas Edison với chín nghìn chín trăm lần thử sai không phải thất bại, mà là dữ liệu quý giá tạo ra bóng đèn. Lê Quý Đôn đi thực địa chục năm để viết Vân Đài Loại Ngữ. Thước đo cuộc đời không phải là sự nhàn hạ, mà là độ vững chãi, chiều sâu và sự phong phú của trải nghiệm.","reflection_question":"Một 'thất bại' trong quá khứ giờ đây đã hóa thành bài học quý giá nào của bạn?","has_flip":true,"flip_front":"Lật thẻ chiêm nghiệm Chặng 4: Bạn đã sẵn sàng ôm trọn mọi trải nghiệm với lòng biết ơn chưa?","flip_back":"Thông điệp bản lĩnh: Nghịch cảnh là người thầy nghiêm khắc nhất nhưng trao tặng phần thưởng vĩ đại nhất. Bạn đã đi qua bao thăng trầm để đứng đây hôm nay — bạn thực sự là một chiến binh dũng cảm!","youtube_id":"y70QcZgL6r0","youtube_title":"Trải Nghiệm & Giá Trị Của Những Thử Thách","extra_img_desc":"Chiếc rương kho báu gỗ rêu phong tỏa sáng những quả cầu ngọc lung linh.","image_b64":"media/images/s25.webp.b64"},{"id":26,"chang_id":5,"chang_title":"Chặng 5: Trí Tuệ Ngàn Năm, AI & Nghi Thức 15 Phút","title":"TRÍ TUỆ NGÀN NĂM & CÔNG NGHỆ MỚI","subtitle":"Đặt Công Cụ AI Trên Chiếc Móng Vững Chắc Của Sự Minh Triết","tag":"Cầu Nối Kim Cổ","quote":"“Đặt công cụ AI trên chiếc móng vững chắc của sự minh triết cổ xưa. AI chỉ phát huy sức mạnh khi người dùng có tâm sáng và năng lực làm chủ tư tưởng.”","content_items":["Từ 2,500 năm trước nơi đền Delphi (<em>'Hãy biết chính mình'</em>) đến triết lý Phật hoàng <strong>Trần Nhân Tông</strong> (<em>'Cư trần lạc đạo'</em>).","Công nghệ AI là bộ não khuếch đại vô tận, nhưng nếu thiếu cái tâm định tĩnh, nó chỉ làm gia tăng lo âu.","Khi người sử dụng có tâm sáng, AI sẽ trở thành cây quyền trượng phụng sự đắc lực nhất.","Đừng để công nghệ làm chủ con người; hãy để tâm thức dẫn dắt công nghệ vươn tới cái đẹp và điều thiện."],"speech":"Trí tuệ ngàn năm và công nghệ mới: Từ hai nghìn năm trăm năm trước với đền Delphi hãy biết chính mình, đến vua Trần Nhân Tông cư trần lạc đạo. Đặt công cụ AI trên chiếc móng vững chắc của sự minh triết cổ xưa. AI chỉ phát huy sức mạnh khi người dùng có tâm sáng và năng lực làm chủ tư tưởng.","reflection_question":"Khi tiếp cận công nghệ mới, bạn đang sợ hãi bị thay thế hay hào hứng làm chủ nó?","has_flip":false,"youtube_id":"2eWuYf-aZE4","youtube_title":"Triết Lý Cổ Xưa & Trí Tuệ Nhân Tạo Tương Lai","extra_img_desc":"Bộ não AI mạng nơ-ron kết nối linh thiêng cùng tượng thiền sư cổ kính.","image_b64":"media/images/s26.webp.b64"},{"id":27,"chang_id":5,"chang_title":"Chặng 5: Trí Tuệ Ngàn Năm, AI & Nghi Thức 15 Phút","title":"AI: NGƯỜI TRỢ LÝ TẬN TỤY","subtitle":"Giải Phóng Đôi Tay Để Dành Trọn Thời Gian Cho Gia Đình","tag":"Tiến Trình Văn Minh","quote":"“Công nghệ chỉ đáng giá khi mang lại bữa cơm thanh lành hơn, cột sống dẻo dai hơn và thời gian cho gia đình.”","content_items":["<strong>Năm 1440:</strong> Máy in Gutenberg nhân bản tri thức nhân loại thoát khỏi độc quyền.","<strong>Năm 1776:</strong> Động cơ hơi nước James Watt giải phóng sức cơ bắp nặng nhọc.","<strong>Hôm nay:</strong> AI tự hành tóm tắt tài liệu, giải phóng ta khỏi những công việc lặp lại vô nghĩa.","Mục đích tối hậu của công nghệ: trả lại cho ta bữa cơm gia đình đầm ấm và những buổi chiều thảnh thơi."],"speech":"AI, người trợ lý tận tụy: Năm một nghìn bốn trăm bốn mươi, máy in Gutenberg nhân bản tri thức. Năm một nghìn bảy trăm bảy mươi sáu, động cơ hơi nước giải phóng sức cơ. Hôm nay, AI tự hành tóm tắt tài liệu, giải phóng ta khỏi chuỗi công việc lặp lại. Công nghệ chỉ đáng giá khi mang lại bữa cơm thanh lành hơn, cột sống dẻo dai hơn và thời gian cho gia đình.","reflection_question":"Nếu AI giúp bạn tiết kiệm được 2 tiếng mỗi ngày, bạn sẽ dùng thời gian ấy làm điều gì ý nghĩa nhất?","has_flip":false,"youtube_id":"2eWuYf-aZE4","youtube_title":"Lược Sử Giải Phóng Con Người: Từ Máy In Đến Trợ Lý AI","extra_img_desc":"Dòng tiến hóa từ máy in cổ điển, tàu hỏa hơi nước tới biểu tượng chip AI.","image_b64":"media/images/s27.webp.b64"},{"id":28,"chang_id":5,"chang_title":"Chặng 5: Trí Tuệ Ngàn Năm, AI & Nghi Thức 15 Phút","title":"CÂU LỆNH BẰNG TÂM (PROMPT WITH SOUL)","subtitle":"Bốn Mảnh Ghép Từ 'Quân Trung Từ Mệnh Tập' Của Nguyễn Trãi","tag":"Nghệ Thuật Siêu Câu Lệnh","quote":"“Áp dụng tinh hoa Nguyễn Trãi tạo siêu câu lệnh AI: Đưa 10% linh hồn, nhân nghĩa và cảm xúc vào cuối câu lệnh.”","content_items":["<strong>1. Bối cảnh:</strong> Nói rõ tôi là ai, hoàn cảnh cụ thể và mục tiêu tổng thể.","<strong>2. Việc cần giúp:</strong> Yêu cầu rõ ràng, rành mạch từng đầu việc, không mơ hồ.","<strong>3. Đối tượng đọc:</strong> Xác định rõ tâm lý, lứa tuổi và mong đợi của người tiếp nhận.","<strong>4. Giọng điệu chân thành:</strong> Thổi 10% linh hồn nhân nghĩa và sự ấm áp vào cuối prompt để câu trả lời chạm tới trái tim."],"speech":"Câu lệnh bằng tâm: Áp dụng bốn mảnh ghép từ Quân Trung từ mệnh tập của Nguyễn Trãi để tạo siêu câu lệnh AI: Một, Bối cảnh: tôi là ai, thời cuộc ra sao. Hai, Việc cần giúp: rõ ràng rành mạch mục tiêu. Ba, Đối tượng đọc: thấu hiểu tâm lý người tiếp nhận. Bốn, Giọng điệu chân thành: đưa mười phần trăm linh hồn, nhân nghĩa và cảm xúc vào cuối câu lệnh.","reflection_question":"Bạn có sẵn sàng thổi hồn nhân văn và tình cảm chân thành vào những câu lệnh AI hàng ngày?","has_flip":false,"youtube_id":"2eWuYf-aZE4","youtube_title":"Nghệ Thuật Viết Prompt Bằng Tâm Trí Tuệ","extra_img_desc":"Bốn khối ánh sáng neon phân tầng trên trang giấy cổ chữ Nôm của tiền nhân.","image_b64":"media/images/s28.webp.b64"},{"id":29,"chang_id":5,"chang_title":"Chặng 5: Trí Tuệ Ngàn Năm, AI & Nghi Thức 15 Phút","title":"NGHI THỨC 15 PHÚT MỖI NGÀY","subtitle":"Kỷ Luật Vàng Nuôi Dưỡng Thân Thể, Trí Tuệ & Tâm Hồn","tag":"Chiếc Đồng Hồ Cát Hiện Tại","quote":"“15 phút mỗi ngày làm nên một cuộc đời bình an và thịnh vượng bền vững.”","content_items":["<strong>5 Phút Sáng (Thân & Ngôn):</strong> Giãn cơ cột sống, xoay khớp và đổi ngôn từ tích cực tự nhủ đầu ngày.","<strong>5 Phút Làm Việc (Trí & AI):</strong> Xác định rõ 3 việc trọng tâm và bàn giao việc phức tạp cho trợ lý AI.","<strong>5 Phút Tối (Tâm & Tri Ân):</strong> Lắng đọng tâm tư, ghi nhận 1 điều tử tế đã làm và thầm biết ơn người thân.","Duy trì nghi thức này 30 ngày liên tục, bạn sẽ thấy toàn bộ cuộc sống thay đổi diệu kỳ."],"speech":"Nghi thức mười lăm phút mỗi ngày: Năm phút sáng, chăm sóc cột sống và đổi ngôn từ tích cực. Năm phút làm việc, giao ba việc trọng tâm cho trợ lý AI. Năm phút tối, ghi nhận một điều từ tâm, biết ơn người thân. Một nghi thức nhỏ tạo nên thành quả lớn cho cả đời người.","reflection_question":"Hãy tích chọn ngay vào bảng nghi thức 15 phút bên dưới để bắt đầu cam kết chuyển hóa từ hôm nay!","has_flip":false,"has_checklist":true,"youtube_id":"1ZYbU82GVz4","youtube_title":"Nghi Thức 15 Phút Tỉnh Thức & Phục Hồi Thân Tâm","extra_img_desc":"Chiếc đồng hồ cát thủy tinh phát sáng dòng hạt cát số giữa rừng rêu phong.","image_b64":"media/images/s29.webp.b64"},{"id":30,"chang_id":5,"chang_title":"Chặng 5: Trí Tuệ Ngàn Năm, AI & Nghi Thức 15 Phút","title":"CUỘC ĐỜI BÌNH AN & THỊNH VƯỢNG","subtitle":"Hoàn Tất Hành Trình Tìm Lẽ Sống — Bắt Đầu Di Sản Mới","tag":"Đóa Sen Viên Mãn","quote":"“Sống vững thân, nhẹ tâm, sáng trí. Hãy dùng sức mạnh của trải nghiệm và tình yêu thương để kiến tạo một cuộc đời rạng rỡ, để lại di sản cho muôn đời sau.”","content_items":["Chúc mừng quý anh chị đã hoàn tất trọn vẹn 30 trang bài giảng <strong>Hành Trình Tìm Lẽ Sống</strong> cùng Thầy Tuấn.","<strong>Vững thân:</strong> Sức khỏe dẻo dai, dáng đứng thẳng kiêu hãnh của bậc đại nhân.","<strong>Nhẹ tâm:</strong> Trút bỏ hết mọi oán hận, nuôi dưỡng lòng từ bi bao la ôm trọn cuộc đời.","<strong>Sáng trí:</strong> Làm chủ công nghệ AI, dùng minh triết ngàn năm định hướng tương lai rực rỡ.","Chúc quý anh chị luôn an lạc trong từng hơi thở, thịnh vượng trong từng bước đi!"],"speech":"Cuộc đời bình an và thịnh vượng: Sống vững thân, nhẹ tâm, sáng trí. Hãy dùng sức mạnh của trải nghiệm và tình yêu thương để kiến tạo một cuộc đời rạng rỡ, để lại di sản cho muôn đời sau. Hoàn tất hành trình tìm lẽ sống. Jenifer DoNa xin kính chúc quý anh chị học viên vạn sự an lành, viên mãn và hạnh phúc.","reflection_question":"Món quà tinh thần lớn nhất bạn nhận được sau khi đi hết hành trình 30 nấc thang lẽ sống này là gì?","has_flip":true,"flip_front":"Lật thẻ chiêm nghiệm tổng kết: Lời nhắn gửi cuối cùng của bạn dành cho chính mình là gì?","flip_back":"Thông điệp thiêng liêng: Bạn là một kiệt tác độc nhất vô nhị của vũ trụ. Hãy sống một cuộc đời trọn vẹn, kiên cường và ngập tràn tình yêu thương. Lẽ sống đã ở ngay trong tim bạn!","youtube_id":"F07X64rE2_E","youtube_title":"Bình An & Thịnh Vượng: Lời Chúc Phúc Viên Mãn","extra_img_desc":"Đóa sen đa sắc màu tỏa sáng rạng ngời kết thúc hành trình 30 nấc thang lẽ sống.","image_b64":"media/images/s30.webp.b64"}]
+
+        // BẢN v2 — GIỌNG ĐỌC NHÚNG SẴN (30 clip, slide lẻ Nữ Aria, slide chẵn Nam Helio).
+        // Phát qua Blob URL (xem audioUrlForSlide), KHÔNG phát data URI trực tiếp.
+        const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_male.mp3.b64","3":"media/audio/s03_female.mp3.b64","4":"media/audio/s04_male.mp3.b64","5":"media/audio/s05_female.mp3.b64","6":"media/audio/s06_male.mp3.b64","7":"media/audio/s07_female.mp3.b64","8":"media/audio/s08_male.mp3.b64","9":"media/audio/s09_female.mp3.b64","10":"media/audio/s10_male.mp3.b64","11":"media/audio/s11_female.mp3.b64","12":"media/audio/s12_male.mp3.b64","13":"media/audio/s13_female.mp3.b64","14":"media/audio/s14_male.mp3.b64","15":"media/audio/s15_female.mp3.b64","16":"media/audio/s16_male.mp3.b64","17":"media/audio/s17_female.mp3.b64","18":"media/audio/s18_male.mp3.b64","19":"media/audio/s19_female.mp3.b64","20":"media/audio/s20_male.mp3.b64","21":"media/audio/s21_female.mp3.b64","22":"media/audio/s22_male.mp3.b64","23":"media/audio/s23_female.mp3.b64","24":"media/audio/s24_male.mp3.b64","25":"media/audio/s25_female.mp3.b64","26":"media/audio/s26_male.mp3.b64","27":"media/audio/s27_female.mp3.b64","28":"media/audio/s28_male.mp3.b64","29":"media/audio/s29_female.mp3.b64","30":"media/audio/s30_male.mp3.b64"};;
+
+        let currentSlideIdx = 0;
+        let fontScale = 1.0;
+        let isSpeaking = false;
+        let isAutoReading = false;
+        let autoReadTimer = null;
+        // BẢN v2 — giọng đọc nhúng sẵn (không dùng Web Speech API nữa).
+        let currentAudio = null;
+        let narrationToken = 0;
+        let audioWatchdog = null;
+        const audioBlobUrlCache = {};
+
+        // DOM Elements
+        const stageInfo = document.getElementById('stageInfo');
+        const slideImg = document.getElementById('slideImg');
+        const slideTag = document.getElementById('slideTag');
+        const slideTitle = document.getElementById('slideTitle');
+        const slideSubtitle = document.getElementById('slideSubtitle');
+        const quoteBox = document.getElementById('quoteBox');
+        const quoteText = document.getElementById('quoteText');
+        const contentList = document.getElementById('contentList');
+        const pageNumDisplay = document.getElementById('pageNumDisplay');
+        const pageProgressFill = document.getElementById('pageProgressFill');
+        const bottomDock = document.getElementById('bottomDock');
+        const dockToggleTab = document.getElementById('dockToggleTab');
+        const toastNotify = document.getElementById('toastNotify');
+        const voiceDisplay = document.getElementById('voiceDisplay');
+        const speechSpeed = document.getElementById('speechSpeed');
+        const speedValue = document.getElementById('speedValue');
+        const btnPlaySpeech = document.getElementById('btnPlaySpeech');
+        const btnAutoReadAll = document.getElementById('btnAutoReadAll');
+
+        // Modal Action Bar Elements
+        const btnOpenFlip = document.getElementById('btnOpenFlip');
+        const btnOpenChecklist = document.getElementById('btnOpenChecklist');
+        const btnOpenNote = document.getElementById('btnOpenNote');
+        const btnOpenYouTube = document.getElementById('btnOpenYouTube');
+        const btnOpenGallery = document.getElementById('btnOpenGallery');
+
+        // Modals
+        const imageModal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImg');
+        const tocModalOverlay = document.getElementById('tocModalOverlay');
+        const youtubeModal = document.getElementById('youtubeModal');
+        const youtubeIframe = document.getElementById('youtubeIframe');
+        const galleryModal = document.getElementById('galleryModal');
+        const flipModal = document.getElementById('flipModal');
+        const checklistModal = document.getElementById('checklistModal');
+        const noteModal = document.getElementById('noteModal');
+        const modalNoteInput = document.getElementById('modalNoteInput');
+        const noteSaveStatus = document.getElementById('noteSaveStatus');
+
+        function showToast(msg) {
+            toastNotify.textContent = msg;
+            toastNotify.classList.add('show');
+            setTimeout(() => {
+                toastNotify.classList.remove('show');
+            }, 2200);
+        }
+
+        // Khởi tạo giọng đọc tiếng Việt Web Speech API
+        
+        // ===== Bản WEB (GitHub Pages) — media rời, tải lười theo slide =====
+        const b64TextCache = {};
+        const b64Inflight = {};
+        async function fetchB64Text(path) {
+            if (b64TextCache[path]) return b64TextCache[path];
+            if (b64Inflight[path]) return b64Inflight[path];
+            const p = fetch(path).then((r) => {
+                if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + path);
+                return r.text();
+            }).then((t) => {
+                const s = t.trim();
+                b64TextCache[path] = s;
+                delete b64Inflight[path];
+                return s;
+            }).catch((e) => { delete b64Inflight[path]; throw e; });
+            b64Inflight[path] = p;
+            return p;
+        }
+        function b64ToBlobUrl(base64, mime) {
+            const byteStr = atob(base64);
+            const buf = new Uint8Array(byteStr.length);
+            for (let i = 0; i < byteStr.length; i++) buf[i] = byteStr.charCodeAt(i);
+            return URL.createObjectURL(new Blob([buf], { type: mime }));
+        }
+        // Lấy Blob URL giọng đọc của slide; '' nếu tải/giải mã lỗi.
+        async function ensureAudioBlobUrl(n) {
+            const key = String(n);
+            if (audioBlobUrlCache[key]) return audioBlobUrlCache[key];
+            const path = AUDIO_DATA[key];
+            if (!path) return '';
+            try {
+                const base64 = path.startsWith('data:') ? (path.split(',')[1] || '') : await fetchB64Text(path);
+                const url = b64ToBlobUrl(base64, 'audio/mpeg');
+                audioBlobUrlCache[key] = url;
+                return url;
+            } catch (e) { return ''; }
+        }
+        // Tải ảnh rời (.b64) của slide rồi gán vào ảnh (ảnh dùng data URI, không bị chặn như audio).
+        let imgToken = 0;
+        function setSlideImage(index) {
+            const path = (SLIDES[index] && SLIDES[index].image_b64) || '';
+            const myToken = ++imgToken;
+            if (!path) { slideImg.removeAttribute('src'); return; }
+            fetchB64Text(path).then((b64) => {
+                if (myToken !== imgToken) return;
+                slideImg.src = 'data:image/webp;base64,' + b64;
+            }).catch(() => {});
+        }
+        // Tải trước media slide kề để lật slide mượt (chỉ tải text .b64, chưa giải mã).
+        function prefetchSlideMedia(index) {
+            if (index < 0 || index >= SLIDES.length) return;
+            const p = (SLIDES[index] && SLIDES[index].image_b64) || '';
+            if (p) fetchB64Text(p).catch(() => {});
+            const a = AUDIO_DATA[String(index + 1)];
+            if (a) fetchB64Text(a).catch(() => {});
+        }
+
+        // ===== BẢN v2 — GIỌNG ĐỌC NHÚNG SẴN qua Blob URL (iPhone/Safari chặn data URI) =====
+                function voiceNameForSlide(n) { return (n % 2 === 1) ? 'Nữ Aria' : 'Nam Helio'; }
+                        function audioUrlForSlide(n) {
+                            const key = String(n);
+                            if (audioBlobUrlCache[key]) return audioBlobUrlCache[key];
+                            // Bản web: đường dẫn .b64 — việc tải/giải mã do ensureAudioBlobUrl làm (bất đồng bộ);
+                            // ở đây chỉ khởi động tải sớm rồi trả '' để bên gọi chờ. Giữ nhánh data URI làm dự phòng.
+                            const path = AUDIO_DATA[key];
+                            if (typeof path === "string" && !path.startsWith("data:")) {
+                                fetchB64Text(path).catch(() => {});
+                                return "";
+                            }
+                            try {
+                                const base64 = (path.split(",")[1] || "");
+                                const byteStr = atob(base64);
+                                const buf = new Uint8Array(byteStr.length);
+                                for (let i = 0; i < byteStr.length; i++) buf[i] = byteStr.charCodeAt(i);
+                                const url = URL.createObjectURL(new Blob([buf], { type: "audio/mpeg" }));
+                                audioBlobUrlCache[key] = url;
+                                return url;
+                            } catch (e) {
+                                return path;
+                            }
+                        }
+                function updateVoiceDisplay() {
+                    if (voiceDisplay) voiceDisplay.textContent = '🎙️ ' + voiceNameForSlide(currentSlideIdx + 1);
+                }
+                // Tạo sẵn Blob URL của trang hiện tại để lần bấm Nghe đầu tiên phát ngay.
+                        function primeSlideAudio(index) {
+                            try { ensureAudioBlobUrl(index + 1); } catch (e) {}
+                            prefetchSlideMedia(index + 1);
+                        }
+                function stopEmbeddedAudio() {
+                    if (currentAudio) { try { currentAudio.pause(); } catch (e) {} currentAudio = null; }
+                    if (audioWatchdog) { clearTimeout(audioWatchdog); audioWatchdog = null; }
+                }
+
+        updateVoiceDisplay();
+        // PHÁT GIỌNG ĐỌC CHO 1 SLIDE
+                async function speakSlide(index, onCompleteCallback) {
+                    narrationToken++;
+                    const myToken = narrationToken;
+                    stopEmbeddedAudio();
+                    const url = await ensureAudioBlobUrl(index + 1);
+                    if (!url) {
+                        showToast('Chưa tải được giọng đọc trang này, thử bấm lại.');
+                        return;
+                    }
+                    const audio = new Audio();
+                    audio.preload = 'auto';
+                    audio.src = url;
+                    try { audio.playbackRate = parseFloat(speechSpeed.value) || 0.95; } catch (e) {}
+                    currentAudio = audio;
+                    let played = false;
+                    audio.onplaying = function() {
+                        played = true;
+                        if (audioWatchdog) { clearTimeout(audioWatchdog); audioWatchdog = null; }
+                        isSpeaking = true;
+                        btnPlaySpeech.textContent = '⏸ Tạm Dừng';
+                        btnPlaySpeech.classList.add('active');
+                    };
+                    audio.onended = function() {
+                        if (myToken !== narrationToken) return;
+                        isSpeaking = false;
+                        btnPlaySpeech.textContent = '🔊 Đọc Trang';
+                        btnPlaySpeech.classList.remove('active');
+                        currentAudio = null;
+                        if (onCompleteCallback) onCompleteCallback();
+                    };
+                    audio.onerror = function() {
+                        if (myToken !== narrationToken) return;
+                        isSpeaking = false;
+                        btnPlaySpeech.textContent = '🔊 Đọc Trang';
+                        btnPlaySpeech.classList.remove('active');
+                        currentAudio = null;
+                        showToast('Không phát được giọng đọc, thử bấm lại.');
+                    };
+                    audio.play().catch(function() {
+                        // iOS/Safari: lần bấm đầu có thể bị chặn — thử lại sau 300ms.
+                        setTimeout(function() {
+                            if (myToken === narrationToken && currentAudio === audio) audio.play().catch(function() {});
+                        }, 300);
+                    });
+                    // Watchdog 5 giây: chưa phát được thì thử phát lại 1 lần.
+                    audioWatchdog = setTimeout(function() {
+                        if (myToken === narrationToken && !played && currentAudio === audio) {
+                            audio.load();
+                            audio.play().catch(function() {});
+                        }
+                    }, 5000);
+                }
+
+        // TỰ ĐỌC CẢ BÀI (AUTO READ ALL PRESENTATION)
+        function toggleAutoReadAll() {
+            if (isAutoReading) {
+                stopAllSpeech();
+                showToast("Đã dừng chế độ Tự Đọc Cả Bài");
+                return;
+            }
+
+            isAutoReading = true;
+            btnAutoReadAll.textContent = "⏸ Dừng Tự Đọc";
+            btnAutoReadAll.classList.add('auto-reading');
+            showToast("Bắt đầu Tự Đọc Cả Bài từ trang " + (currentSlideIdx + 1) + "...");
+
+            function readNextStep() {
+                if (!isAutoReading) return;
+                speakSlide(currentSlideIdx, function() {
+                    if (!isAutoReading) return;
+                    if (currentSlideIdx < SLIDES.length - 1) {
+                        showToast("Chuyển sang trang " + (currentSlideIdx + 2) + " sau 1.5 giây...");
+                        autoReadTimer = setTimeout(() => {
+                            renderSlide(currentSlideIdx + 1);
+                            readNextStep();
+                        }, 1500);
+                    } else {
+                        isAutoReading = false;
+                        btnAutoReadAll.textContent = "▶ Tự Đọc Cả Bài";
+                        btnAutoReadAll.classList.remove('auto-reading');
+                        showToast("Đã hoàn tất tự đọc toàn bộ 30 trang bài giảng!");
+                    }
+                });
+            }
+
+            readNextStep();
+        }
+
+                function stopAllSpeech() {
+                    stopEmbeddedAudio();
+                    if (autoReadTimer) clearTimeout(autoReadTimer);
+                    isSpeaking = false;
+                    isAutoReading = false;
+                    btnPlaySpeech.textContent = '🔊 Đọc Trang';
+                    btnPlaySpeech.classList.remove('active');
+                    btnAutoReadAll.textContent = '▶ Tự Đọc Cả Bài';
+                    btnAutoReadAll.classList.remove('auto-reading');
+                }
+
+        // HIỂN THỊ SLIDE
+        function renderSlide(index) {
+            if (index < 0 || index >= SLIDES.length) return;
+            currentSlideIdx = index;
+            if (!isAutoReading) stopAllSpeech();
+
+            const slide = SLIDES[index];
+
+            // Header & Meta
+            stageInfo.textContent = slide.chang_title;
+            slideTag.textContent = slide.tag;
+            slideTitle.textContent = slide.title;
+            slideSubtitle.textContent = slide.subtitle;
+
+            // Hình ảnh gốc sắc nét (bản web: tải lười file .b64 rời)
+            setSlideImage(index);
+
+            // Câu triết lý
+            if (slide.quote) {
+                quoteBox.style.display = 'block';
+                quoteText.textContent = slide.quote;
+            } else {
+                quoteBox.style.display = 'none';
+            }
+
+            // Luận điểm chữ to
+            contentList.innerHTML = '';
+            if (slide.content_items && slide.content_items.length > 0) {
+                slide.content_items.forEach(item => {
+                    const li = document.createElement('li');
+                    li.innerHTML = item;
+                    contentList.appendChild(li);
+                });
+            }
+
+            // Action chips tương tác
+            btnOpenFlip.style.display = slide.has_flip ? 'inline-flex' : 'none';
+            btnOpenChecklist.style.display = slide.has_checklist ? 'inline-flex' : 'none';
+
+            // Kiểm tra xem slide này đã có ghi chú chưa
+            const savedNote = localStorage.getItem('le_song_note_slide_' + (index + 1)) || '';
+            document.getElementById('noteBadge').style.display = savedNote.trim() ? 'inline' : 'none';
+
+            // Tiến trình
+            const currentNum = index + 1;
+            const padNum = currentNum < 10 ? '0' + currentNum : currentNum;
+            pageNumDisplay.textContent = padNum + " / 30";
+            const percent = (currentNum / SLIDES.length) * 100;
+            pageProgressFill.style.width = percent + '%';
+
+            updateTOCActivePill();
+            updateVoiceDisplay();
+            primeSlideAudio(index);
+        }
+
+        function nextSlide() {
+            if (currentSlideIdx < SLIDES.length - 1) {
+                renderSlide(currentSlideIdx + 1);
+            } else {
+                showToast("Bạn đang ở trang cuối cùng!");
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlideIdx > 0) {
+                renderSlide(currentSlideIdx - 1);
+            }
+        }
+
+        document.getElementById('btnNext').addEventListener('click', nextSlide);
+        document.getElementById('btnPrev').addEventListener('click', prevSlide);
+
+        // PHÓNG TO ẢNH GỐC (LIGHTBOX)
+        slideImg.parentElement.addEventListener('click', function() {
+            modalImg.src = slideImg.src;
+            imageModal.classList.add('active');
+        });
+        document.getElementById('btnCloseModal').addEventListener('click', () => imageModal.classList.remove('active'));
+        imageModal.addEventListener('click', (e) => { if (e.target === imageModal) imageModal.classList.remove('active'); });
+
+        // MODAL YOUTUBE
+        function openYouTubeModal() {
+            const slide = SLIDES[currentSlideIdx];
+            const defaultVideoId = slide.youtube_id || "F07X64rE2_E";
+            document.getElementById('youtubeModalTitle').textContent = "🎥 Video: " + (slide.youtube_title || "Lẽ Sống & Tỉnh Thức");
+            youtubeIframe.src = "https://www.youtube.com/embed/" + defaultVideoId + "?autoplay=1&rel=0";
+            youtubeModal.classList.add('active');
+        }
+
+        btnOpenYouTube.addEventListener('click', openYouTubeModal);
+        document.getElementById('btnQuickVideo').addEventListener('click', openYouTubeModal);
+        document.getElementById('btnCloseYouTube').addEventListener('click', () => {
+            youtubeIframe.src = "";
+            youtubeModal.classList.remove('active');
+        });
+
+        // Phân tích và tải URL YouTube tùy chọn
+        document.getElementById('btnLoadCustomYoutube').addEventListener('click', function() {
+            const rawUrl = document.getElementById('customYoutubeUrl').value.trim();
+            if (!rawUrl) return;
+
+            let videoId = "";
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=|shorts\/)([^#\&\?]*).*/;
+            const match = rawUrl.match(regExp);
+
+            if (match && match[2].length === 11) {
+                videoId = match[2];
+            } else {
+                videoId = rawUrl;
+            }
+
+            youtubeIframe.src = "https://www.youtube.com/embed/" + videoId + "?autoplay=1&rel=0";
+            showToast("Đang phát video YouTube bạn chọn!");
+        });
+
+        // MODAL HÌNH ẢNH MINH HỌA (GALLERY)
+        btnOpenGallery.addEventListener('click', function() {
+            const slide = SLIDES[currentSlideIdx];
+            const grid = document.getElementById('galleryGrid');
+            grid.innerHTML = '';
+
+            // Ảnh 1: Ảnh gốc slide
+            const item1 = document.createElement('div');
+            item1.className = 'gallery-item';
+            item1.innerHTML = `<img src="${slide.image_b64}"><div class="gallery-item-desc"><strong>Ảnh Gốc Slide ${currentSlideIdx + 1}:</strong> ${slide.title}</div>`;
+            item1.onclick = () => { modalImg.src = slide.image_b64; imageModal.classList.add('active'); };
+            grid.appendChild(item1);
+
+            // Ảnh 2: Mô tả minh họa ý nghĩa
+            const item2 = document.createElement('div');
+            item2.className = 'gallery-item';
+            item2.innerHTML = `<img src="${slide.image_b64}" style="filter: brightness(1.1) saturate(1.2);"><div class="gallery-item-desc"><strong>Minh Họa Bổ Trợ:</strong> ${slide.extra_img_desc || "Góc nhìn sâu sắc về chủ đề này."}</div>`;
+            item2.onclick = () => { modalImg.src = slide.image_b64; imageModal.classList.add('active'); };
+            grid.appendChild(item2);
+
+            // Kiểm tra ảnh người dùng đã upload cho slide này
+            const customUploaded = localStorage.getItem('le_song_custom_img_slide_' + (currentSlideIdx + 1));
+            if (customUploaded) {
+                const itemCustom = document.createElement('div');
+                itemCustom.className = 'gallery-item';
+                itemCustom.innerHTML = `<img src="${customUploaded}"><div class="gallery-item-desc"><strong>Ảnh Tùy Biến Của Bạn (Đã Lưu)</strong></div>`;
+                itemCustom.onclick = () => { modalImg.src = customUploaded; imageModal.classList.add('active'); };
+                grid.appendChild(itemCustom);
+            }
+
+            galleryModal.classList.add('active');
+        });
+
+        document.getElementById('btnCloseGallery').addEventListener('click', () => galleryModal.classList.remove('active'));
+
+        // Upload ảnh tùy biến từ máy tính
+        document.getElementById('uploadCustomImg').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                const b64 = evt.target.result;
+                localStorage.setItem('le_song_custom_img_slide_' + (currentSlideIdx + 1), b64);
+                document.getElementById('uploadStatus').textContent = "✓ Đã thêm ảnh vào slide " + (currentSlideIdx + 1);
+                showToast("Đã lưu ảnh minh họa mới vào slide này!");
+                btnOpenGallery.click();
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // MODAL THẺ LẬT CHIÊM NGHIỆM
+        btnOpenFlip.addEventListener('click', function() {
+            const slide = SLIDES[currentSlideIdx];
+            document.getElementById('modalFlipFront').textContent = slide.flip_front || "Bạn chiêm nghiệm được điều gì từ chặng này?";
+            document.getElementById('modalFlipBack').textContent = slide.flip_back || "Lẽ sống luôn ở trong tim bạn.";
+            document.getElementById('modalFlipCard').classList.remove('flipped');
+            flipModal.classList.add('active');
+        });
+
+        document.getElementById('modalFlipCard').addEventListener('click', function() {
+            this.classList.toggle('flipped');
+        });
+        document.getElementById('btnCloseFlip').addEventListener('click', () => flipModal.classList.remove('active'));
+
+        // MODAL NGHI THỨC 15 PHÚT
+        btnOpenChecklist.addEventListener('click', function() {
+            checklistModal.classList.add('active');
+        });
+        document.getElementById('btnCloseChecklist').addEventListener('click', () => checklistModal.classList.remove('active'));
+
+        // MODAL GHI CHÚ
+        btnOpenNote.addEventListener('click', function() {
+            document.getElementById('noteModalTitle').textContent = "📝 Ghi Chú Riêng: Slide " + (currentSlideIdx + 1) + " - " + SLIDES[currentSlideIdx].title;
+            const saved = localStorage.getItem('le_song_note_slide_' + (currentSlideIdx + 1)) || '';
+            modalNoteInput.value = saved;
+            noteSaveStatus.textContent = '';
+            noteModal.classList.add('active');
+        });
+
+        modalNoteInput.addEventListener('input', function() {
+            localStorage.setItem('le_song_note_slide_' + (currentSlideIdx + 1), this.value);
+            noteSaveStatus.textContent = "✓ Đã lưu tự động";
+            document.getElementById('noteBadge').style.display = this.value.trim() ? 'inline' : 'none';
+        });
+
+        document.getElementById('btnClearNote').addEventListener('click', function() {
+            modalNoteInput.value = '';
+            localStorage.removeItem('le_song_note_slide_' + (currentSlideIdx + 1));
+            noteSaveStatus.textContent = "Đã xóa ghi chú";
+            document.getElementById('noteBadge').style.display = 'none';
+        });
+
+        document.getElementById('btnCloseNote').addEventListener('click', () => noteModal.classList.remove('active'));
+
+        // MỤC LỤC 5 CHẶNG
+        function buildTOC() {
+            const tocGrid = document.getElementById('tocGrid');
+            tocGrid.innerHTML = '';
+            const changs = [
+                { title: "Chặng 1: Khởi nguồn & Liệu pháp Ý nghĩa", range: [0, 3] },
+                { title: "Chặng 2: Sức khỏe toàn diện & Dưỡng sinh ngàn năm kết hợp AI", range: [4, 9] },
+                { title: "Chặng 3: Tình yêu thương, Từ tâm & Biến nỗi đau thành kết nối", range: [10, 14] },
+                { title: "Chặng 4: Tự do lựa chọn, Tiểu vũ trụ nội tâm & Vượt lên nghịch cảnh", range: [15, 24] },
+                { title: "Chặng 5: Trí tuệ ngàn năm, Kỷ nguyên AI & Nghi thức 15 phút", range: [25, 29] }
+            ];
+
+            changs.forEach(chang => {
+                const card = document.createElement('div');
+                card.style.background = 'var(--bg-glass)';
+                card.style.padding = '10px 16px';
+                card.style.borderRadius = '10px';
+                card.style.border = '1px solid var(--border-subtle)';
+
+                const h4 = document.createElement('div');
+                h4.style.fontSize = '16px';
+                h4.style.fontWeight = '800';
+                h4.style.color = 'var(--text-accent)';
+                h4.style.marginBottom = '6px';
+                h4.textContent = chang.title;
+                card.appendChild(h4);
+
+                const pills = document.createElement('div');
+                pills.style.display = 'flex';
+                pills.style.flexWrap = 'wrap';
+                pills.style.gap = '6px';
+
+                for (let i = chang.range[0]; i <= chang.range[1]; i++) {
+                    const pill = document.createElement('button');
+                    pill.className = 'action-chip';
+                    pill.textContent = (i + 1) + '. ' + SLIDES[i].title;
+                    pill.setAttribute('data-index', i);
+                    pill.onclick = () => {
+                        renderSlide(i);
+                        tocModalOverlay.classList.remove('active');
+                    };
+                    pills.appendChild(pill);
+                }
+
+                card.appendChild(pills);
+                tocGrid.appendChild(card);
+            });
+        }
+
+        function updateTOCActivePill() {
+            document.querySelectorAll('#tocGrid .action-chip').forEach(p => {
+                const idx = parseInt(p.getAttribute('data-index'), 10);
+                if (idx === currentSlideIdx) {
+                    p.classList.add('highlight');
+                } else {
+                    p.classList.remove('highlight');
+                }
+            });
+        }
+
+        document.getElementById('btnTOC').addEventListener('click', () => tocModalOverlay.classList.add('active'));
+        document.getElementById('btnCloseTOC').addEventListener('click', () => tocModalOverlay.classList.remove('active'));
+
+        // Cỡ chữ, Theme, Fullscreen, Dock
+        document.getElementById('btnFontInc').addEventListener('click', () => {
+            if (fontScale < 1.3) {
+                fontScale += 0.06;
+                document.documentElement.style.setProperty('--font-scale', fontScale);
+                showToast("Cỡ chữ: " + Math.round(fontScale * 100) + "%");
+            }
+        });
+
+        document.getElementById('btnFontDec').addEventListener('click', () => {
+            if (fontScale > 0.8) {
+                fontScale -= 0.06;
+                document.documentElement.style.setProperty('--font-scale', fontScale);
+                showToast("Cỡ chữ: " + Math.round(fontScale * 100) + "%");
+            }
+        });
+
+        document.getElementById('btnThemeToggle').addEventListener('click', () => {
+            const currentTheme = document.body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.body.setAttribute('data-theme', newTheme);
+            showToast("Đã chuyển sang chế độ " + (newTheme === 'dark' ? "Tối dịu mắt" : "Sáng giấy cổ"));
+        });
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+                showToast("Toàn màn hình bật");
+            } else {
+                if (document.exitFullscreen) document.exitFullscreen();
+                showToast("Đã thoát toàn màn hình");
+            }
+        }
+
+        document.getElementById('btnFullscreen').addEventListener('click', toggleFullscreen);
+
+        function toggleDock() {
+            bottomDock.classList.toggle('hidden');
+        }
+
+        document.getElementById('btnToggleDock').addEventListener('click', toggleDock);
+        dockToggleTab.addEventListener('click', toggleDock);
+
+        // Speech buttons
+        btnPlaySpeech.addEventListener('click', () => {
+            if (isSpeaking) {
+                stopAllSpeech();
+            } else {
+                speakSlide(currentSlideIdx);
+            }
+        });
+        document.getElementById('btnStopSpeech').addEventListener('click', stopAllSpeech);
+        btnAutoReadAll.addEventListener('click', toggleAutoReadAll);
+
+        speechSpeed.addEventListener('input', function() {
+            speedValue.textContent = this.value + 'x';
+            try { if (currentAudio) currentAudio.playbackRate = parseFloat(this.value) || 0.95; } catch (e) {}
+        });
+
+        // BẮT PHÍM TẮT TRÌNH CHIẾU ZOOM
+        window.addEventListener('keydown', function(e) {
+            if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') return;
+
+            if (e.ctrlKey && e.shiftKey && (e.key === 'Q' || e.key === 'q')) {
+                stopAllSpeech();
+                showToast("ĐÃ KÍCH HOẠT DỪNG KHẨN CẤP");
+                return;
+            }
+
+            switch (e.key) {
+                case 'ArrowRight':
+                case 'Space':
+                case 'PageDown':
+                    e.preventDefault();
+                    nextSlide();
+                    break;
+                case 'ArrowLeft':
+                case 'PageUp':
+                    e.preventDefault();
+                    prevSlide();
+                    break;
+                case 'a':
+                case 'A':
+                    e.preventDefault();
+                    toggleAutoReadAll();
+                    break;
+                case 'p':
+                case 'P':
+                    e.preventDefault();
+                    btnPlaySpeech.click();
+                    break;
+                case 'f':
+                case 'F':
+                    e.preventDefault();
+                    toggleFullscreen();
+                    break;
+                case 'h':
+                case 'H':
+                    e.preventDefault();
+                    toggleDock();
+                    break;
+                case 'm':
+                case 'M':
+                    e.preventDefault();
+                    tocModalOverlay.classList.toggle('active');
+                    break;
+                case 'y':
+                case 'Y':
+                    e.preventDefault();
+                    openYouTubeModal();
+                    break;
+                case 'Escape':
+                    document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+                    break;
+            }
+        });
+
+        // Khởi động
+        buildTOC();
+        renderSlide(0);
+        showToast("Sẵn sàng trình chiếu Zoom! Bấm F: Toàn màn hình | A: Tự đọc cả bài");
+    </script>
+</body>
+</html>
